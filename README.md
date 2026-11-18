@@ -2,13 +2,10 @@
 
 /skill:migrate-external-project Source: code archive. Migrate the attached project into Lovable.
 
-This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://nvx-web-solutions.lovable.app
 
 ## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2ba99b2d-d537-40c4-a6da-e7f973f50d6b).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
 - **Stay in sync**: every change made in Lovable is committed straight to this repository.
