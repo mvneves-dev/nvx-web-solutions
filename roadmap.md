@@ -11,7 +11,13 @@
 ## Identidade visual
 - [x] Logo oficial (SVG) no topo, primeira seção e rodapé; ícone da aba só com a sacola
 - [x] Paleta preto, grafite e prata; dourado removido; somente modo escuro
-- [ ] Refinamento completo de animações do documento "experiência visual" (aguardando confirmação do usuário)
+- [ ] Logo: trocar "STORE" por "WEB SOLUTIONS" (resto intacto)
+- [ ] Topo só com a sacola; primeira seção sem logo grande flutuante (frase + nome NVX em destaque menor com partículas)
+- [ ] Animações premium no site todo (documento "experiência visual")
+
+## Segurança e acesso
+- [ ] Testes automáticos: visitantes só leem seções públicas; admin tem acesso total
+- [ ] Verificar login da área administrativa
 
 ## Migração para este projeto
 - [x] Código, páginas, painel e imagens copiados

@@ -2,13 +2,15 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { cn } from "@/lib/utils";
 
 interface RevealProps {
-  children: ReactNode;
+  children?: ReactNode;
   className?: string;
   delay?: number;
+  /** up: rise + soften in. mask: wipe up from a mask. scale: zoom in. line: draw left-to-right. */
+  variant?: "up" | "mask" | "scale" | "line";
 }
 
-/** Fades content in as it scrolls into view. */
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
+/** Animates content in as it scrolls into view. */
+export function Reveal({ children, className, delay = 0, variant = "up" }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -35,7 +37,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
   return (
     <div
       ref={ref}
-      className={cn("reveal", visible && "is-visible", className)}
+      className={cn("reveal", variant !== "up" && `reveal-${variant}`, visible && "is-visible", className)}
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
     >
       {children}
