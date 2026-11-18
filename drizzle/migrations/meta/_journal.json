@@ -15,6 +15,13 @@
       "when": 1795023806265,
       "tag": "0001_nvx_cms_content",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795027383667,
+      "tag": "0002_restrict_site_settings_public_read",
+      "breakpoints": true
     }
   ]
 }
