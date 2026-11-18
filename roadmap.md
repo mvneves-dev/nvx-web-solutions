@@ -7,3 +7,10 @@
 - [x] Mensagem do WhatsApp configurável no painel
 - [x] Nova imagem original na primeira seção (sem mockups de site)
 - [x] Testes de regras (mensagem, número) + verificação no navegador
+
+## Migração para este projeto
+- [x] Código, páginas, painel e imagens copiados
+- [x] Banco de dados, regras de acesso e armazenamento de imagens recriados
+- [x] Verificação: site público, formulário de orçamento, painel admin, envio de imagem
+- [ ] Importar conteúdo editado no projeto antigo (aguardando exportação do usuário)
+- [ ] Reenviar imagens enviadas pelo painel antigo (aguardando arquivos do usuário)

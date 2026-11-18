@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Editable site content lives in the database (`site_settings` JSON per section, plus `services`, `faqs`, `testimonials`); defaults live in `src/lib/content.ts` / `src/lib/site.ts` and are merged shape-safely, so the site never breaks on missing or malformed saved data.
+- The root route loader (`getSiteContent` server fn, publishable key) loads all public content once; components read it with `useSiteContent()` and admin saves call `router.invalidate()` — SSR-friendly and one fetch per page.
+- WhatsApp links/messages only via `src/lib/whatsapp.ts` + `useWhatsApp()` (configured number with fallback to NVX's) — keeps every button consistent.
+- Every quote CTA goes to `/orcamento` (`?servico=` / `?pacote=` prefill); the form opens WhatsApp synchronously in the click and saves a copy to `contact_submissions` in the background — avoids popup blocking and never claims "sent".
+- Storage buckets are private with admin-only reads; visitors get images through `/api/public/media/*` (site-media files, and portfolio images of published projects only) — stable URLs for logo/favicon without exposing bucket listings.
+- Admin access = `user_roles` admin row, auto-granted by trigger to the owner email on confirmation; admin UI at `/admin` under `_authenticated`, writes go through RLS as the admin.
+- Brand colors/effects are tokens + `@utility` classes in `src/styles.css`; components never use raw color classes.
+- Brand images are Lovable CDN asset pointers in `src/assets/*.asset.json` (URLs mirrored in `src/lib/assets.ts`) — never hotlink another project's asset URLs, they only resolve on their own project.
