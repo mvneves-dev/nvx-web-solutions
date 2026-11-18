@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795023758479,
+      "tag": "0000_nvx_core_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795023806265,
+      "tag": "0001_nvx_cms_content",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { Reveal } from "./Reveal";
+
+interface SectionHeadingProps {
+  eyebrow?: string;
+  title: ReactNode;
+  description?: ReactNode;
+  align?: "center" | "left";
+  as?: "h1" | "h2";
+  className?: string;
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = "center",
+  as: Heading = "h2",
+  className,
+}: SectionHeadingProps) {
+  return (
+    <Reveal
+      className={cn(
+        "max-w-3xl",
+        align === "center" ? "mx-auto text-center" : "text-left",
+        className,
+      )}
+    >
+      {eyebrow && (
+        <p
+          className={cn(
+            "mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-gold",
+          )}
+        >
+          <span className="h-px w-8 gold-line" aria-hidden="true" />
+          {eyebrow}
+          <span className="h-px w-8 gold-line" aria-hidden="true" />
+        </p>
+      )}
+      <Heading className="text-balance text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
+        {title}
+      </Heading>
+      {description && (
+        <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+          {description}
+        </p>
+      )}
+    </Reveal>
+  );
+}
