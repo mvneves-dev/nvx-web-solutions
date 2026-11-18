@@ -107,7 +107,7 @@ function AuthPage() {
     <section className="relative flex min-h-[100svh] items-center justify-center px-5 pb-16 pt-32">
       <div className="absolute inset-0 grid-lines" aria-hidden="true" />
       <div className="relative w-full max-w-md rounded-3xl glass p-7 sm:p-9">
-        <span className="grid size-12 place-items-center rounded-xl border border-gold/30 bg-gold/10 text-gold">
+        <span className="grid size-12 place-items-center rounded-xl border border-metal/30 bg-metal/10 text-metal">
           <LockKeyhole className="size-5" />
         </span>
         <h1 className="mt-5 text-2xl font-semibold text-foreground">{titles[mode]}</h1>
@@ -133,7 +133,7 @@ function AuthPage() {
           )}
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           {notice && <p role="status" className="text-sm text-success">{notice}</p>}
-          <Button type="submit" variant="gold" size="xl" className="w-full" disabled={loading}>
+          <Button type="submit" variant="metal" size="xl" className="w-full" disabled={loading}>
             {loading && <Loader2 className="size-4 animate-spin" />}
             {mode === "signin" ? "Entrar" : mode === "signup" ? "Criar acesso" : "Enviar link"}
           </Button>
@@ -141,16 +141,16 @@ function AuthPage() {
 
         <div className="mt-6 flex flex-col gap-2 text-center text-sm">
           {mode !== "signin" && (
-            <button type="button" className="text-muted-foreground hover:text-gold-light" onClick={() => setMode("signin")}>
+            <button type="button" className="text-muted-foreground hover:text-metal-light" onClick={() => setMode("signin")}>
               Já tenho acesso — entrar
             </button>
           )}
           {mode === "signin" && (
             <>
-              <button type="button" className="text-muted-foreground hover:text-gold-light" onClick={() => setMode("forgot")}>
+              <button type="button" className="text-muted-foreground hover:text-metal-light" onClick={() => setMode("forgot")}>
                 Esqueci minha senha
               </button>
-              <button type="button" className="text-muted-foreground hover:text-gold-light" onClick={() => setMode("signup")}>
+              <button type="button" className="text-muted-foreground hover:text-metal-light" onClick={() => setMode("signup")}>
                 Primeiro acesso? Criar conta
               </button>
             </>

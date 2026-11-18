@@ -80,7 +80,7 @@ function PanelHeader({ text, onAdd, addLabel }: { text: string; onAdd: () => voi
   return (
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <p className="text-sm text-muted-foreground">{text}</p>
-      <Button variant="gold" size="pill" onClick={onAdd}>
+      <Button variant="metal" size="pill" onClick={onAdd}>
         <Plus className="size-4" /> {addLabel}
       </Button>
     </div>
@@ -155,7 +155,7 @@ export function ServicesPanel() {
         addLabel="Novo serviço"
         onAdd={() => setDraft({ title: "", description: "", icon: "Sparkles", image_url: "", active: true })}
       />
-      {isLoading && <Loader2 className="mx-auto size-6 animate-spin text-gold" />}
+      {isLoading && <Loader2 className="mx-auto size-6 animate-spin text-metal" />}
       {isError && <p className="text-destructive">Erro ao carregar os serviços.</p>}
       <ul className="space-y-3">
         {rows.map((r, i) => {
@@ -176,7 +176,7 @@ export function ServicesPanel() {
                 {r.image_url ? (
                   <img src={r.image_url} alt="" className="size-12 shrink-0 rounded-xl object-cover" />
                 ) : (
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-gold/30 bg-gold/10 text-gold">
+                  <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-metal/30 bg-metal/10 text-metal">
                     <Icon className="size-5" />
                   </span>
                 )}
@@ -209,7 +209,7 @@ export function ServicesPanel() {
                   Exibir no site
                   <Switch checked={draft.active} onCheckedChange={(v) => setDraft({ ...draft, active: v })} />
                 </label>
-                <Button type="submit" variant="gold" size="xl" className="w-full" disabled={saving}>
+                <Button type="submit" variant="metal" size="xl" className="w-full" disabled={saving}>
                   {saving && <Loader2 className="size-4 animate-spin" />}
                   Salvar serviço
                 </Button>
@@ -267,7 +267,7 @@ export function FaqPanel() {
         addLabel="Nova pergunta"
         onAdd={() => setDraft({ question: "", answer: "", published: true })}
       />
-      {isLoading && <Loader2 className="mx-auto size-6 animate-spin text-gold" />}
+      {isLoading && <Loader2 className="mx-auto size-6 animate-spin text-metal" />}
       {isError && <p className="text-destructive">Erro ao carregar as perguntas.</p>}
       <ul className="space-y-3">
         {rows.map((r, i) => (
@@ -301,7 +301,7 @@ export function FaqPanel() {
                 Exibir no site
                 <Switch checked={draft.published} onCheckedChange={(v) => setDraft({ ...draft, published: v })} />
               </label>
-              <Button type="submit" variant="gold" size="xl" className="w-full" disabled={saving}>
+              <Button type="submit" variant="metal" size="xl" className="w-full" disabled={saving}>
                 {saving && <Loader2 className="size-4 animate-spin" />}
                 Salvar pergunta
               </Button>
@@ -355,7 +355,7 @@ export function TestimonialsPanel() {
         addLabel="Novo depoimento"
         onAdd={() => setDraft({ name: "", company: "", text: "", published: true })}
       />
-      {isLoading && <Loader2 className="mx-auto size-6 animate-spin text-gold" />}
+      {isLoading && <Loader2 className="mx-auto size-6 animate-spin text-metal" />}
       {isError && <p className="text-destructive">Erro ao carregar os depoimentos.</p>}
       {!isLoading && rows.length === 0 && <p className="text-muted-foreground">Nenhum depoimento cadastrado ainda.</p>}
       <ul className="space-y-3">
@@ -394,7 +394,7 @@ export function TestimonialsPanel() {
                 Exibir no site
                 <Switch checked={draft.published} onCheckedChange={(v) => setDraft({ ...draft, published: v })} />
               </label>
-              <Button type="submit" variant="gold" size="xl" className="w-full" disabled={saving}>
+              <Button type="submit" variant="metal" size="xl" className="w-full" disabled={saving}>
                 {saving && <Loader2 className="size-4 animate-spin" />}
                 Salvar depoimento
               </Button>

@@ -21,8 +21,8 @@ export function ContactInfo() {
       <h2 className="text-xl font-semibold text-foreground">{company.name}</h2>
       <p className="mt-2 text-sm text-muted-foreground">Fale diretamente com a gente.</p>
 
-      <div className="mt-6 rounded-2xl border border-gold/30 bg-gold/5 p-5">
-        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+      <div className="mt-6 rounded-2xl border border-metal/30 bg-metal/5 p-5">
+        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-metal">
           <WhatsAppIcon className="size-4" /> WhatsApp
         </p>
         <p className="mt-2 font-display text-xl font-semibold text-foreground">{wa.display}</p>
@@ -34,7 +34,7 @@ export function ContactInfo() {
       <ul className="mt-6 space-y-5">
         {rows.map((r) => (
           <li key={r.label} className="flex gap-4">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-gold/25 bg-gold/10 text-gold">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl border border-metal/25 bg-metal/10 text-metal">
               <r.icon className="size-4" />
             </span>
             <div className="min-w-0">
@@ -44,7 +44,7 @@ export function ContactInfo() {
                   href={r.href}
                   target={r.href.startsWith("http") ? "_blank" : undefined}
                   rel={r.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="break-all text-sm font-medium text-foreground hover:text-gold-light"
+                  className="break-all text-sm font-medium text-foreground hover:text-metal-light"
                 >
                   {r.value}
                 </a>

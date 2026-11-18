@@ -41,7 +41,7 @@ export function RequestsPanel() {
     queryClient.invalidateQueries({ queryKey: ["admin", "requests"] });
   }
 
-  if (isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-gold" />;
+  if (isLoading) return <Loader2 className="mx-auto size-6 animate-spin text-metal" />;
   if (isError) return <p className="text-destructive">Erro ao carregar as solicitações.</p>;
   if (!data?.length) return <p className="text-muted-foreground">Nenhuma solicitação recebida ainda.</p>;
 
@@ -66,14 +66,14 @@ export function RequestsPanel() {
                 <p className="mt-3 whitespace-pre-line text-sm text-foreground/90">{r.message}</p>
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
                   <a
-                    className="text-gold-light hover:underline"
+                    className="text-metal-light hover:underline"
                     href={whatsappUrlTo(r.whatsapp, `Olá, ${r.name}! Aqui é o Vinícius, da NVX Web Solutions. Recebi sua solicitação pelo site.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     {r.whatsapp}
                   </a>
-                  <a className="break-all text-gold-light hover:underline" href={`mailto:${r.email}`}>
+                  <a className="break-all text-metal-light hover:underline" href={`mailto:${r.email}`}>
                     {r.email}
                   </a>
                 </div>

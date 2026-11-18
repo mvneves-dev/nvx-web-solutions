@@ -25,7 +25,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-gold-gradient text-7xl font-bold">404</h1>
+        <h1 className="text-metal-gradient text-7xl font-bold">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           A página que você procura não existe ou foi movida.
@@ -112,7 +112,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#050505" },
+      { name: "theme-color", content: "#000000" },
+      { name: "color-scheme", content: "dark" },
       { title: loaderData?.seo.title ?? "NVX Web Solutions | Criação de Sites e Soluções Digitais" },
       ...(loaderData?.seo.description ? [{ name: "description", content: loaderData.seo.description }] : []),
       ...(loaderData?.seo.keywords ? [{ name: "keywords", content: loaderData.seo.keywords }] : []),
@@ -124,8 +125,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: loaderData?.branding.faviconUrl || "/favicon.png" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      // Favicon = the bag mark from the official logo (fixed, not editable in /admin).
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -143,7 +144,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className="dark" style={{ colorScheme: "dark" }}>
       <head>
         <HeadContent />
       </head>

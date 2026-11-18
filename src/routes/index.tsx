@@ -68,7 +68,7 @@ function Index() {
           <PortfolioGallery limit={6} showFilters={false} />
         </div>
         <div className="mt-10 text-center">
-          <Button asChild variant="goldOutline" size="xl">
+          <Button asChild variant="metalOutline" size="xl">
             <Link to="/portfolio">
               Ver portfólio completo
               <ArrowRight className="size-4" />

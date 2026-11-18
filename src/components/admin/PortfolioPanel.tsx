@@ -152,12 +152,12 @@ export function PortfolioPanel() {
   return (
     <div>
       <div className="mb-6 flex justify-end">
-        <Button variant="gold" size="pill" onClick={() => { setFile(null); setDraft({ ...emptyDraft }); }}>
+        <Button variant="metal" size="pill" onClick={() => { setFile(null); setDraft({ ...emptyDraft }); }}>
           <Plus className="size-4" /> Novo projeto
         </Button>
       </div>
 
-      {isLoading && <Loader2 className="mx-auto size-6 animate-spin text-gold" />}
+      {isLoading && <Loader2 className="mx-auto size-6 animate-spin text-metal" />}
       {isError && <p className="text-destructive">Erro ao carregar o portfólio.</p>}
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -167,12 +167,12 @@ export function PortfolioPanel() {
             <div className="space-y-3 p-4">
               <div className="flex flex-wrap gap-2 text-[0.65rem] font-bold uppercase tracking-wider">
                 <span className="rounded-full bg-muted px-2 py-1 text-muted-foreground">{categoryLabel(p.category)}</span>
-                {p.is_demo && <span className="rounded-full bg-gold/15 px-2 py-1 text-gold-light">Demonstração</span>}
+                {p.is_demo && <span className="rounded-full bg-metal/15 px-2 py-1 text-metal-light">Demonstração</span>}
                 {!p.published && <span className="rounded-full bg-destructive/20 px-2 py-1 text-destructive">Oculto</span>}
               </div>
               <p className="font-semibold">{p.title}</p>
               {p.project_url && (
-                <a href={p.project_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-gold-light hover:underline">
+                <a href={p.project_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-metal-light hover:underline">
                   Ver projeto <ExternalLink className="size-3" />
                 </a>
               )}
@@ -254,7 +254,7 @@ export function PortfolioPanel() {
                 Publicado no site
                 <Switch checked={draft.published} onCheckedChange={(v) => setDraft({ ...draft, published: v })} />
               </label>
-              <Button type="submit" variant="gold" size="xl" className="w-full" disabled={saving}>
+              <Button type="submit" variant="metal" size="xl" className="w-full" disabled={saving}>
                 {saving && <Loader2 className="size-4 animate-spin" />}
                 Salvar projeto
               </Button>

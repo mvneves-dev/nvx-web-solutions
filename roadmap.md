@@ -8,6 +8,11 @@
 - [x] Nova imagem original na primeira seção (sem mockups de site)
 - [x] Testes de regras (mensagem, número) + verificação no navegador
 
+## Identidade visual
+- [x] Logo oficial (SVG) no topo, primeira seção e rodapé; ícone da aba só com a sacola
+- [x] Paleta preto, grafite e prata; dourado removido; somente modo escuro
+- [ ] Refinamento completo de animações do documento "experiência visual" (aguardando confirmação do usuário)
+
 ## Migração para este projeto
 - [x] Código, páginas, painel e imagens copiados
 - [x] Banco de dados, regras de acesso e armazenamento de imagens recriados

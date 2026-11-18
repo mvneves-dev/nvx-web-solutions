@@ -30,12 +30,12 @@ export function SectionHeading({
       {eyebrow && (
         <p
           className={cn(
-            "mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-gold",
+            "mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-metal",
           )}
         >
-          <span className="h-px w-8 gold-line" aria-hidden="true" />
+          <span className="h-px w-8 metal-line" aria-hidden="true" />
           {eyebrow}
-          <span className="h-px w-8 gold-line" aria-hidden="true" />
+          <span className="h-px w-8 metal-line" aria-hidden="true" />
         </p>
       )}
       <Heading className="text-balance text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]">

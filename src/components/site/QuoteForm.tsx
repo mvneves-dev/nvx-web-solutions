@@ -14,7 +14,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 
 const OTHER_SERVICE = "Outro / ainda não sei";
 const fieldClass =
-  "h-12 rounded-xl border-input bg-ink/60 text-base text-foreground placeholder:text-muted-foreground/70 focus-visible:border-gold/60 focus-visible:ring-gold/40 sm:text-sm";
+  "h-12 rounded-xl border-input bg-ink/60 text-base text-foreground placeholder:text-muted-foreground/70 focus-visible:border-metal/60 focus-visible:ring-metal/40 sm:text-sm";
 
 type Status = { kind: "idle" } | { kind: "opened"; url: string; message: string; popupBlocked: boolean };
 
@@ -80,7 +80,7 @@ export function QuoteForm({ initialService, initialDescription }: { initialServi
   if (status.kind === "opened") {
     return (
       <div role="status" className="flex flex-col items-center rounded-3xl glass p-8 text-center sm:p-10">
-        <span className="grid size-16 place-items-center rounded-full bg-gold/15 text-gold">
+        <span className="grid size-16 place-items-center rounded-full bg-metal/15 text-metal">
           <MessageCircleMore className="size-8" />
         </span>
         <h3 className="mt-6 text-2xl font-semibold text-foreground">
@@ -91,14 +91,14 @@ export function QuoteForm({ initialService, initialDescription }: { initialServi
             ? "Seu navegador não abriu o WhatsApp automaticamente. Toque no botão abaixo para abrir a conversa com a mensagem pronta."
             : "Para concluir, confira a mensagem e toque em enviar na conversa do WhatsApp. Se a janela não abriu, use o botão abaixo."}
         </p>
-        <Button asChild variant="gold" size="xl" className="mt-7">
+        <Button asChild variant="metal" size="xl" className="mt-7">
           <a href={status.url} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon className="size-4" />
             Abrir conversa no WhatsApp
           </a>
         </Button>
         <details className="mt-6 w-full max-w-md text-left">
-          <summary className="cursor-pointer text-center text-sm text-muted-foreground hover:text-gold-light">
+          <summary className="cursor-pointer text-center text-sm text-muted-foreground hover:text-metal-light">
             Ver a mensagem gerada
           </summary>
           <pre className="mt-3 whitespace-pre-wrap rounded-2xl border border-border bg-ink/60 p-4 font-sans text-xs leading-relaxed text-foreground/90">
@@ -111,14 +111,14 @@ export function QuoteForm({ initialService, initialDescription }: { initialServi
             form.reset();
             setStatus({ kind: "idle" });
           }}
-          className="mt-5 text-sm text-muted-foreground underline-offset-4 hover:text-gold-light hover:underline"
+          className="mt-5 text-sm text-muted-foreground underline-offset-4 hover:text-metal-light hover:underline"
         >
           Fazer uma nova solicitação
         </button>
         <button
           type="button"
           onClick={() => setStatus({ kind: "idle" })}
-          className="mt-2 text-sm text-muted-foreground underline-offset-4 hover:text-gold-light hover:underline"
+          className="mt-2 text-sm text-muted-foreground underline-offset-4 hover:text-metal-light hover:underline"
         >
           Voltar e editar os dados
         </button>
@@ -251,7 +251,7 @@ export function QuoteForm({ initialService, initialDescription }: { initialServi
                   <Textarea
                     rows={5}
                     placeholder={quote.descriptionPlaceholder}
-                    className="min-h-32 rounded-xl border-input bg-ink/60 text-base text-foreground placeholder:text-muted-foreground/70 focus-visible:border-gold/60 focus-visible:ring-gold/40 sm:text-sm"
+                    className="min-h-32 rounded-xl border-input bg-ink/60 text-base text-foreground placeholder:text-muted-foreground/70 focus-visible:border-metal/60 focus-visible:ring-metal/40 sm:text-sm"
                     {...field}
                   />
                 </FormControl>
@@ -273,7 +273,7 @@ export function QuoteForm({ initialService, initialDescription }: { initialServi
             {quote.privacyNote}
             <ExternalLink className="hidden size-3 sm:inline" aria-hidden="true" />
           </p>
-          <Button type="submit" variant="gold" size="xl" disabled={checking} className="w-full sm:w-auto">
+          <Button type="submit" variant="metal" size="xl" disabled={checking} className="w-full sm:w-auto">
             {checking ? <Loader2 className="size-4 animate-spin" /> : <WhatsAppIcon className="size-4" />}
             {quote.submitLabel}
           </Button>

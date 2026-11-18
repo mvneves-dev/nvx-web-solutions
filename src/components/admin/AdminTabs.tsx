@@ -27,7 +27,7 @@ export function AdminTabs() {
             <TabsTrigger
               key={t.value}
               value={t.value}
-              className="rounded-full px-4 data-[state=active]:bg-gold data-[state=active]:text-primary-foreground"
+              className="rounded-full px-4 data-[state=active]:bg-metal data-[state=active]:text-primary-foreground"
             >
               {t.label}
             </TabsTrigger>

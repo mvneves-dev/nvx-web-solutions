@@ -16,9 +16,9 @@ export function FAQSection() {
             <AccordionItem
               key={f.id}
               value={f.id}
-              className="rounded-2xl glass px-5 data-[state=open]:border-gold/40 sm:px-6"
+              className="rounded-2xl glass px-5 data-[state=open]:border-metal/40 sm:px-6"
             >
-              <AccordionTrigger className="py-5 text-left text-base font-semibold text-foreground hover:no-underline [&>svg]:text-gold">
+              <AccordionTrigger className="py-5 text-left text-base font-semibold text-foreground hover:no-underline [&>svg]:text-metal">
                 {f.question}
               </AccordionTrigger>
               <AccordionContent className="whitespace-pre-line pb-5 text-sm leading-relaxed text-muted-foreground">

@@ -1,6 +1,6 @@
 import { useSiteContent } from "@/hooks/use-site-content";
 import { CmsButton } from "./CmsButton";
-import { GoldParticles } from "./GoldParticles";
+import { MetalParticles } from "./MetalParticles";
 import { Highlighted } from "./Highlighted";
 import { Reveal } from "./Reveal";
 
@@ -8,9 +8,9 @@ export function FinalCTA() {
   const { home, contact } = useSiteContent();
   return (
     <section className="relative px-5 py-20 sm:px-8 sm:py-24">
-      <Reveal className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-gold/30 bg-ink-soft px-6 py-14 text-center shadow-gold sm:px-12 sm:py-16">
+      <Reveal className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-metal/30 bg-ink-soft px-6 py-14 text-center shadow-metal sm:px-12 sm:py-16">
         <div className="absolute -top-32 left-1/2 h-80 w-[600px] -translate-x-1/2 glow-orb" aria-hidden="true" />
-        <GoldParticles density={0.00012} />
+        <MetalParticles density={0.00012} />
         <div className="relative">
           <h2 className="text-balance text-3xl font-semibold leading-tight sm:text-4xl">
             <Highlighted text={home.ctaTitle} />

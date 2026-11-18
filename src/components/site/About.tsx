@@ -11,8 +11,8 @@ export function AboutView({ about, headingLevel = "h2" }: { about: SiteSettings[
     <Section id="sobre">
       <div className="grid items-center gap-14 lg:grid-cols-2">
         <Reveal>
-          <p className="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-gold">
-            <span className="h-px w-8 gold-line" aria-hidden="true" />
+          <p className="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-metal">
+            <span className="h-px w-8 metal-line" aria-hidden="true" />
             {about.eyebrow}
           </p>
           <Heading className="text-balance text-3xl font-semibold leading-tight sm:text-4xl lg:text-[2.75rem]">
@@ -31,7 +31,7 @@ export function AboutView({ about, headingLevel = "h2" }: { about: SiteSettings[
             return (
               <li key={`${p.title}-${i}`}>
                 <Reveal delay={i * 120} className="group flex items-center gap-5 rounded-2xl glass p-6 card-interactive">
-                  <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gold-gradient text-primary-foreground shadow-gold">
+                  <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-metal-gradient text-primary-foreground shadow-metal">
                     <Icon className="size-6" />
                   </span>
                   <div className="min-w-0">

@@ -17,7 +17,7 @@ export function Differentials() {
           return (
             <li key={`${it.title}-${i}`}>
               <Reveal delay={(i % 3) * 90} className="flex h-full gap-5 rounded-2xl glass p-6 card-interactive">
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-gold/30 bg-gold/10 text-gold">
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-metal/30 bg-metal/10 text-metal">
                   <Icon className="size-5" />
                 </span>
                 <div className="min-w-0">

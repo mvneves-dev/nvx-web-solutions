@@ -38,7 +38,7 @@ export function Header() {
                 <Link
                   to={item.to}
                   activeOptions={{ exact: item.to === "/" }}
-                  className="relative rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-gold-light"
+                  className="relative rounded-full px-3.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-metal-light"
                 >
                   {item.label}
                 </Link>
@@ -48,7 +48,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild variant="gold" size="pill" className="hidden sm:inline-flex">
+          <Button asChild variant="metal" size="pill" className="hidden sm:inline-flex">
             <Link to="/orcamento">Solicitar orçamento</Link>
           </Button>
 
@@ -75,7 +75,7 @@ export function Header() {
                         to={item.to}
                         activeOptions={{ exact: item.to === "/" }}
                         onClick={() => setOpen(false)}
-                        className="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground data-[status=active]:bg-accent data-[status=active]:text-gold-light"
+                        className="flex min-h-12 items-center rounded-xl px-4 text-base font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground data-[status=active]:bg-accent data-[status=active]:text-metal-light"
                       >
                         {item.label}
                       </Link>
@@ -84,7 +84,7 @@ export function Header() {
                 </ul>
               </nav>
               <div className="space-y-3 border-t border-border px-6 py-6">
-                <Button asChild variant="gold" size="xl" className="w-full">
+                <Button asChild variant="metal" size="xl" className="w-full">
                   <Link to="/orcamento" onClick={() => setOpen(false)}>
                     <FileText className="size-4" />
                     Solicitar orçamento

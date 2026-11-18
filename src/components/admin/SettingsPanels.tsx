@@ -2,14 +2,13 @@ import { toast } from "sonner";
 import { AboutView } from "@/components/site/About";
 import { HeroView } from "@/components/site/Hero";
 import { isEmail, isHttpsUrl } from "@/lib/admin";
-import { defaultSettings, stripHighlight, type CmsLink } from "@/lib/content";
+import { stripHighlight, type CmsLink } from "@/lib/content";
 import { buildQuoteMessage } from "@/lib/quote";
 import { formatWhatsappDisplay, normalizeWhatsappNumber } from "@/lib/whatsapp";
 import {
   AdminCard,
   FeatureListField,
   HIGHLIGHT_HINT,
-  ImageField,
   LinkField,
   PreviewFrame,
   SaveBar,
@@ -60,23 +59,14 @@ export function HomePanel() {
   });
   return (
     <div className="space-y-6">
-      <AdminCard title="Primeira seção" description="Título, subtítulo, botões e imagem principal da página inicial.">
+      <AdminCard title="Primeira seção" description="Título, subtítulo e botões da página inicial. O logotipo oficial aparece centralizado acima do título.">
         <TextField label="Selo acima do título" value={d.badge} maxLength={90} onChange={(v) => home.set("badge", v)} />
         <TextField label="Título principal" value={d.title} maxLength={140} hint={HIGHLIGHT_HINT} onChange={(v) => home.set("title", v)} />
         <TextField label="Subtítulo" value={d.subtitle} multiline maxLength={400} onChange={(v) => home.set("subtitle", v)} />
         <div className="grid gap-4 lg:grid-cols-2">
-          <LinkField label="Botão principal (dourado)" value={d.primaryCta} onChange={(v) => home.set("primaryCta", v)} />
+          <LinkField label="Botão principal (prata)" value={d.primaryCta} onChange={(v) => home.set("primaryCta", v)} />
           <LinkField label="Botão secundário (contorno)" value={d.secondaryCta} onChange={(v) => home.set("secondaryCta", v)} />
         </div>
-        <ImageField
-          label="Imagem principal"
-          value={d.heroImageUrl}
-          defaultValue={defaultSettings.home.heroImageUrl}
-          optional
-          hint="Recomendado: imagem com fundo preto, cerca de 1280 × 1088 px, até 5 MB."
-          onChange={(v) => home.set("heroImageUrl", v)}
-        />
-        <TextField label="Descrição da imagem (acessibilidade)" value={d.heroImageAlt} maxLength={200} onChange={(v) => home.set("heroImageAlt", v)} />
         <StringListField label="Destaques abaixo da primeira seção" items={d.highlights} max={6} maxLength={90} addLabel="Adicionar destaque" onChange={(v) => home.set("highlights", v)} />
       </AdminCard>
 
@@ -270,7 +260,7 @@ export function QuotePanel() {
       >
         <TextField label="Texto da mensagem" value={d.template} multiline rows={12} maxLength={2000} onChange={(v) => quote.set("template", v)} />
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Prévia com dados de exemplo</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-metal">Prévia com dados de exemplo</p>
           <pre className="whitespace-pre-wrap rounded-2xl border border-border bg-ink/60 p-4 font-sans text-sm leading-relaxed text-foreground/90">
             {buildQuoteMessage(d.template, sampleQuote)}
           </pre>
@@ -284,12 +274,10 @@ export function QuotePanel() {
 
 export function SeoPanel() {
   const seo = useSettingsEditor("seo");
-  const branding = useSettingsEditor("branding");
   const footer = useSettingsEditor("footer");
   const s = seo.draft;
-  const b = branding.draft;
   const f = footer.draft;
-  const bar = combined([seo, branding, footer], () => {
+  const bar = combined([seo, footer], () => {
     if (s.title.trim().length < 10) return "O título para buscadores deve ter pelo menos 10 caracteres.";
     if (s.ogImageUrl && !isHttpsUrl(s.ogImageUrl)) return "A imagem de compartilhamento precisa ser um link https://";
     return null;
@@ -302,18 +290,16 @@ export function SeoPanel() {
         <TextField label="Palavras-chave (separadas por vírgula)" value={s.keywords} multiline maxLength={500} onChange={(v) => seo.set("keywords", v)} />
         <TextField label="Imagem de compartilhamento (link https://, opcional)" value={s.ogImageUrl} maxLength={500} onChange={(v) => seo.set("ogImageUrl", v.trim())} />
         <div className="space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Prévia no Google</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-metal">Prévia no Google</p>
           <div className="rounded-2xl border border-border bg-ink/60 p-4">
-            <p className="truncate text-base text-gold-light">{stripHighlight(s.title) || "Título do site"}</p>
+            <p className="truncate text-base text-metal-light">{stripHighlight(s.title) || "Título do site"}</p>
             <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{s.description}</p>
           </div>
         </div>
       </AdminCard>
 
-      <AdminCard title="Logotipo e favicon">
-        <ImageField label="Logotipo do topo" value={b.logoHeaderUrl} defaultValue={defaultSettings.branding.logoHeaderUrl} hint="Formato horizontal, fundo preto ou transparente." onChange={(v) => branding.set("logoHeaderUrl", v)} />
-        <ImageField label="Logotipo do rodapé" value={b.logoFullUrl} defaultValue={defaultSettings.branding.logoFullUrl} onChange={(v) => branding.set("logoFullUrl", v)} />
-        <ImageField label="Favicon (ícone da aba)" value={b.faviconUrl} defaultValue={defaultSettings.branding.faviconUrl} previewClassName="size-16" hint="Imagem quadrada, de preferência 512 × 512 px (PNG ou ICO)." onChange={(v) => branding.set("faviconUrl", v)} />
+      <AdminCard title="Logotipo e favicon" description="O logotipo oficial da NVX e o ícone da aba (somente a sacola) são fixos no site e não mudam por aqui.">
+        <p className="text-sm text-muted-foreground">Para trocar o logotipo, envie o novo arquivo SVG para a equipe de desenvolvimento.</p>
       </AdminCard>
 
       <AdminCard title="Rodapé">

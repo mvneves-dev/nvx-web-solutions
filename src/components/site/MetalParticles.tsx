@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-/** Subtle drifting gold particles on a canvas. Pauses off-screen and respects reduced motion. */
-export function GoldParticles({ className, density = 0.00009 }: { className?: string; density?: number }) {
+/** Subtle drifting silver particles on a canvas. Pauses off-screen and respects reduced motion. */
+export function MetalParticles({ className, density = 0.00009 }: { className?: string; density?: number }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -54,9 +54,9 @@ export function GoldParticles({ className, density = 0.00009 }: { className?: st
         }
         const alpha = p.a * (0.6 + 0.4 * Math.sin(p.t));
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-        g.addColorStop(0, `rgba(244, 215, 122, ${alpha})`);
-        g.addColorStop(0.4, `rgba(212, 175, 55, ${alpha * 0.5})`);
-        g.addColorStop(1, "rgba(212, 175, 55, 0)");
+        g.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+        g.addColorStop(0.4, `rgba(217, 218, 221, ${alpha * 0.45})`);
+        g.addColorStop(1, "rgba(167, 169, 172, 0)");
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);

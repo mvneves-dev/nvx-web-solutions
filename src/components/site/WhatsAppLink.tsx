@@ -17,7 +17,7 @@ interface WhatsAppButtonProps {
 export function WhatsAppButton({
   message,
   children,
-  variant = "gold",
+  variant = "metal",
   size = "xl",
   className,
   icon = true,

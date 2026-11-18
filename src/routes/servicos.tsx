@@ -22,7 +22,7 @@ function ServicosPage() {
     <>
       <PageHero
         eyebrow="Serviços"
-        title={<>Tudo o que sua empresa precisa para <span className="text-gold-gradient">crescer online.</span></>}
+        title={<>Tudo o que sua empresa precisa para <span className="text-metal-gradient">crescer online.</span></>}
         description="Escolha um serviço e peça seu orçamento — o formulário já vem com o serviço selecionado."
       />
       <Section className="pt-4 sm:pt-6">

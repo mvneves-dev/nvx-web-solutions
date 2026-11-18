@@ -150,7 +150,7 @@ export function ImageField({
         <div className="space-y-2">
           <label
             htmlFor={id}
-            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-gold/40 px-4 text-sm font-semibold text-gold-light transition-colors hover:bg-gold hover:text-primary-foreground"
+            className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-full border border-metal/40 px-4 text-sm font-semibold text-metal-light transition-colors hover:bg-metal hover:text-primary-foreground"
           >
             {uploading ? <Loader2 className="size-4 animate-spin" /> : <ImagePlus className="size-4" />}
             {uploading ? "Enviando..." : "Trocar imagem"}
@@ -298,7 +298,7 @@ export function IconSelect({ value, onChange }: { value: string; onChange: (v: s
         {iconOptions.map((o) => (
           <SelectItem key={o.value} value={o.value}>
             <span className="flex items-center gap-2">
-              <o.icon className="size-4 text-gold" /> {o.label}
+              <o.icon className="size-4 text-metal" /> {o.label}
             </span>
           </SelectItem>
         ))}
@@ -351,7 +351,7 @@ export function SaveBar({
 }) {
   return (
     <div className="sticky bottom-4 z-20 flex flex-col gap-3 rounded-2xl glass-strong p-3 sm:flex-row sm:items-center sm:justify-between">
-      <p className={cn("px-2 text-sm", dirty ? "text-gold-light" : "text-muted-foreground")}>
+      <p className={cn("px-2 text-sm", dirty ? "text-metal-light" : "text-muted-foreground")}>
         {dirty ? "Você tem alterações não salvas." : "Tudo salvo."}
       </p>
       <div className="flex flex-wrap gap-2">
@@ -363,7 +363,7 @@ export function SaveBar({
         <Button type="button" variant="glass" size="pill" onClick={onDiscard} disabled={!dirty || saving}>
           <Undo2 className="size-4" /> Descartar
         </Button>
-        <Button type="button" variant="gold" size="pill" onClick={onSave} disabled={!dirty || saving}>
+        <Button type="button" variant="metal" size="pill" onClick={onSave} disabled={!dirty || saving}>
           {saving && <Loader2 className="size-4 animate-spin" />}
           Salvar alterações
         </Button>
@@ -375,8 +375,8 @@ export function SaveBar({
 export function PreviewFrame({ children, label = "Pré-visualização (ainda não salva)" }: { children: ReactNode; label?: string }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{label}</p>
-      <div className="preview-static pointer-events-none relative max-h-[640px] overflow-hidden rounded-3xl border border-gold/30 bg-background" aria-hidden="true">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-metal">{label}</p>
+      <div className="preview-static pointer-events-none relative max-h-[640px] overflow-hidden rounded-3xl border border-metal/30 bg-background" aria-hidden="true">
         {children}
       </div>
     </div>

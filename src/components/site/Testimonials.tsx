@@ -14,7 +14,7 @@ export function TestimonialsSection() {
           {testimonials.map((t, i) => (
             <li key={t.id}>
               <Reveal delay={i * 90} className="h-full rounded-2xl glass p-7">
-                <Quote className="size-6 text-gold" />
+                <Quote className="size-6 text-metal" />
                 <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-foreground/90">{t.text}</p>
                 <p className="mt-6 text-sm font-semibold text-foreground">{t.name}</p>
                 {t.company && <p className="text-xs text-muted-foreground">{t.company}</p>}
@@ -24,7 +24,7 @@ export function TestimonialsSection() {
         </ul>
       ) : (
         <Reveal className="mx-auto mt-12 max-w-2xl rounded-3xl glass p-8 text-center sm:p-10">
-          <span className="mx-auto grid size-14 place-items-center rounded-2xl border border-gold/30 bg-gold/10 text-gold">
+          <span className="mx-auto grid size-14 place-items-center rounded-2xl border border-metal/30 bg-metal/10 text-metal">
             <MessageSquareQuote className="size-6" />
           </span>
           <p className="mt-6 text-lg font-semibold text-foreground">Em breve, relatos de clientes.</p>

@@ -44,7 +44,7 @@ function ResetPasswordPage() {
           <Input id="new-password" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className="h-12 rounded-xl bg-ink/60" />
         </div>
         {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-        <Button type="submit" variant="gold" size="xl" className="w-full" disabled={loading}>
+        <Button type="submit" variant="metal" size="xl" className="w-full" disabled={loading}>
           {loading && <Loader2 className="size-4 animate-spin" />}
           Salvar nova senha
         </Button>

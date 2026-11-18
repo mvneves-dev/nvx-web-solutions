@@ -1,10 +1,10 @@
 import { splitHighlight } from "@/lib/content";
 
-/** Renders CMS text where *starred* words are highlighted in gold. */
+/** Renders CMS text where *starred* words are highlighted in metal. */
 export function Highlighted({
   text,
   plainClassName,
-  highlightClassName = "text-gold-gradient",
+  highlightClassName = "text-metal-gradient",
 }: {
   text: string;
   plainClassName?: string;

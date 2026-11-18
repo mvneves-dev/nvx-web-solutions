@@ -54,7 +54,7 @@ function PrivacidadePage() {
         <h2>5. Seus direitos</h2>
         <p>
           Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento pelo
-          e-mail <a className="text-gold-light underline" href={`mailto:${company.email}`}>{company.email}</a>.
+          e-mail <a className="text-metal-light underline" href={`mailto:${company.email}`}>{company.email}</a>.
         </p>
       </div>
     </LegalPage>

@@ -16,7 +16,7 @@ function DemoBadge({ demo }: { demo: boolean }) {
     <span
       className={cn(
         "inline-flex items-center rounded-full px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em]",
-        demo ? "bg-ink/80 text-gold-light ring-1 ring-gold/40 backdrop-blur" : "bg-gold-gradient text-primary-foreground",
+        demo ? "bg-ink/80 text-metal-light ring-1 ring-metal/40 backdrop-blur" : "bg-metal-gradient text-primary-foreground",
       )}
     >
       {demo ? "Demonstração · Projeto conceitual" : "Projeto realizado"}
@@ -52,8 +52,8 @@ export function PortfolioGallery({ limit, showFilters = true }: { limit?: number
               className={cn(
                 "min-h-10 rounded-full border px-4 text-sm font-medium transition-all duration-300",
                 filter === c.value
-                  ? "border-gold bg-gold text-primary-foreground"
-                  : "border-border bg-card text-muted-foreground hover:border-gold/50 hover:text-foreground",
+                  ? "border-metal bg-metal text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:border-metal/50 hover:text-foreground",
               )}
             >
               {c.label}
@@ -78,10 +78,10 @@ export function PortfolioGallery({ limit, showFilters = true }: { limit?: number
 
       {isError && (
         <div role="alert" className="mx-auto max-w-md rounded-2xl glass p-8 text-center">
-          <ImageOff className="mx-auto size-8 text-gold" />
+          <ImageOff className="mx-auto size-8 text-metal" />
           <p className="mt-4 font-semibold text-foreground">Não foi possível carregar o portfólio.</p>
           <p className="mt-2 text-sm text-muted-foreground">Verifique sua conexão e tente novamente.</p>
-          <Button variant="goldOutline" size="pill" className="mt-5" onClick={() => refetch()} disabled={isFetching}>
+          <Button variant="metalOutline" size="pill" className="mt-5" onClick={() => refetch()} disabled={isFetching}>
             <RefreshCw className={cn("size-4", isFetching && "animate-spin")} />
             Tentar novamente
           </Button>
@@ -122,12 +122,12 @@ export function PortfolioGallery({ limit, showFilters = true }: { limit?: number
                   <div className="absolute left-4 top-4">
                     <DemoBadge demo={p.is_demo} />
                   </div>
-                  <span className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-ink/70 text-gold-light opacity-0 ring-1 ring-gold/30 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="absolute right-4 top-4 grid size-9 place-items-center rounded-full bg-ink/70 text-metal-light opacity-0 ring-1 ring-metal/30 transition-opacity duration-300 group-hover:opacity-100">
                     <Expand className="size-4" />
                   </span>
                 </button>
                 <div className="flex flex-1 flex-col p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{categoryLabel(p.category)}</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-metal">{categoryLabel(p.category)}</p>
                   <h3 className="mt-2 text-lg font-semibold text-foreground">{p.title}</h3>
                   <p className="mt-2 line-clamp-2 flex-1 text-sm text-muted-foreground">{p.description}</p>
                   {p.project_url && (
@@ -135,14 +135,14 @@ export function PortfolioGallery({ limit, showFilters = true }: { limit?: number
                       href={p.project_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-light underline-offset-4 hover:underline"
+                      className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-metal-light underline-offset-4 hover:underline"
                     >
                       Ver projeto <ExternalLink className="size-3.5" />
                     </a>
                   )}
                   <WhatsAppButton
                     message={messages.similarProject(p.title)}
-                    variant="goldOutline"
+                    variant="metalOutline"
                     size="pill"
                     className="mt-5 w-full"
                     ariaLabel={`Quero um projeto semelhante a ${p.title}`}
@@ -157,7 +157,7 @@ export function PortfolioGallery({ limit, showFilters = true }: { limit?: number
       )}
 
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
-        <DialogContent className="max-h-[92vh] w-[calc(100vw-2rem)] max-w-4xl overflow-y-auto border-gold/30 bg-ink-soft p-0">
+        <DialogContent className="max-h-[92vh] w-[calc(100vw-2rem)] max-w-4xl overflow-y-auto border-metal/30 bg-ink-soft p-0">
           {selected && (
             <>
               {selected.src && (
@@ -172,7 +172,7 @@ export function PortfolioGallery({ limit, showFilters = true }: { limit?: number
               <div className="space-y-3 p-6 sm:p-8">
                 <DemoBadge demo={selected.is_demo} />
                 <DialogTitle className="font-display text-2xl text-foreground">{selected.title}</DialogTitle>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">{categoryLabel(selected.category)}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-metal">{categoryLabel(selected.category)}</p>
                 <DialogDescription className="text-sm leading-relaxed text-muted-foreground">
                   {selected.description}
                 </DialogDescription>
@@ -184,7 +184,7 @@ export function PortfolioGallery({ limit, showFilters = true }: { limit?: number
                 )}
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                   {selected.project_url && (
-                    <Button asChild variant="goldOutline" size="xl">
+                    <Button asChild variant="metalOutline" size="xl">
                       <a href={selected.project_url} target="_blank" rel="noopener noreferrer">
                         Ver projeto
                         <ExternalLink className="size-4" />

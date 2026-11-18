@@ -47,7 +47,7 @@ function AdminPage() {
     <section className="mx-auto min-h-[100svh] w-full max-w-6xl px-4 pb-24 pt-28 sm:px-8 sm:pt-32">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">Área administrativa</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-metal">Área administrativa</p>
           <h1 className="mt-2 truncate text-2xl font-semibold sm:text-3xl">Painel NVX</h1>
           <p className="mt-1 truncate text-sm text-muted-foreground">{user.email}</p>
         </div>
@@ -65,13 +65,13 @@ function AdminPage() {
 
       {roleQuery.isLoading && (
         <div className="mt-16 flex justify-center">
-          <Loader2 className="size-6 animate-spin text-gold" />
+          <Loader2 className="size-6 animate-spin text-metal" />
         </div>
       )}
 
       {roleQuery.data === false && (
         <div className="mt-12 rounded-3xl glass p-8 text-center">
-          <ShieldAlert className="mx-auto size-8 text-gold" />
+          <ShieldAlert className="mx-auto size-8 text-metal" />
           <p className="mt-4 font-semibold">Sua conta não tem permissão de administrador.</p>
           <p className="mt-2 text-sm text-muted-foreground">
             O acesso administrativo é liberado apenas para o e-mail responsável pela NVX, depois que ele é confirmado.

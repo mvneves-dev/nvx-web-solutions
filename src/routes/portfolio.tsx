@@ -21,7 +21,7 @@ function PortfolioPage() {
     <>
       <PageHero
         eyebrow="Portfólio"
-        title={<>Ideias que viram <span className="text-gold-gradient">presença digital.</span></>}
+        title={<>Ideias que viram <span className="text-metal-gradient">presença digital.</span></>}
         description="Estamos construindo nosso portfólio. Os projetos abaixo são demonstrações conceituais, criadas para ilustrar o padrão do nosso trabalho — não representam clientes reais."
       />
       <Section className="pt-4 sm:pt-6">

@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "./WhatsAppIcon";
 export function CmsButton({
   link,
   whatsappNumber,
-  variant = "gold",
+  variant = "metal",
   size = "xl",
   className,
 }: {

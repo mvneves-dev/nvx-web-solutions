@@ -48,7 +48,7 @@ function TermosPage() {
         <h2>5. Contato</h2>
         <p>
           Dúvidas sobre estes termos podem ser enviadas para{" "}
-          <a className="text-gold-light underline" href={`mailto:${company.email}`}>{company.email}</a>.
+          <a className="text-metal-light underline" href={`mailto:${company.email}`}>{company.email}</a>.
         </p>
       </div>
     </LegalPage>

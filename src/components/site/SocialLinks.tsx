@@ -27,7 +27,7 @@ export function SocialLinks({ contact, className }: { contact: SiteSettings["con
             target="_blank"
             rel="noopener noreferrer"
             aria-label={l.label}
-            className="grid size-10 place-items-center rounded-full border border-gold/30 text-gold transition-colors hover:bg-gold hover:text-primary-foreground"
+            className="grid size-10 place-items-center rounded-full border border-metal/30 text-metal transition-colors hover:bg-metal hover:text-primary-foreground"
           >
             <l.icon className="size-4" />
           </a>

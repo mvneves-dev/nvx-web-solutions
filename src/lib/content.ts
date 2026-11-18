@@ -238,7 +238,7 @@ export function resolveLink(href: string, whatsappNumber?: string): ResolvedLink
   return { kind: "internal", to: "/orcamento" };
 }
 
-/** Splits "Texto *destaque*" into parts; starred parts render in gold. */
+/** Splits "Texto *destaque*" into parts; starred parts render in metal. */
 export function splitHighlight(text: string): { text: string; highlight: boolean }[] {
   return text
     .split(/(\*[^*]+\*)/g)

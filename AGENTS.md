@@ -36,5 +36,6 @@ use the editor.
 - Every quote CTA goes to `/orcamento` (`?servico=` / `?pacote=` prefill); the form opens WhatsApp synchronously in the click and saves a copy to `contact_submissions` in the background — avoids popup blocking and never claims "sent".
 - Storage buckets are private with admin-only reads; visitors get images through `/api/public/media/*` (site-media files, and portfolio images of published projects only) — stable URLs for logo/favicon without exposing bucket listings.
 - Admin access = `user_roles` admin row, auto-granted by trigger to the owner email on confirmation; admin UI at `/admin` under `_authenticated`, writes go through RLS as the admin.
-- Brand colors/effects are tokens + `@utility` classes in `src/styles.css`; components never use raw color classes.
+- Brand colors/effects are tokens + `@utility` classes in `src/styles.css` (`metal*` = silver brand accent); components never use raw color classes. The site is dark-only: no light theme or toggle.
+- The logo is the untouched `src/assets/nvx-logo-dark.svg`, inlined via `NvxLogo` (`?raw`, ids namespaced per instance so repeated logos keep their gradients); the favicon `public/favicon.svg` reuses its bag paths only. Not admin-editable — the official mark must never be swapped for uploads or rasters.
 - Brand images are Lovable CDN asset pointers in `src/assets/*.asset.json` (URLs mirrored in `src/lib/assets.ts`) — never hotlink another project's asset URLs, they only resolve on their own project.
