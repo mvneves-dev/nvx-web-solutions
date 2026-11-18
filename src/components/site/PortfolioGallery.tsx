@@ -111,7 +111,7 @@ export function PortfolioGallery({ limit, showFilters = true }: { limit?: number
                       height={896}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className={cn("h-full w-full object-cover transition-transform duration-700 group-hover:scale-105", p.is_demo && "grayscale contrast-105")}
                     />
                   ) : (
                     <div className="grid h-full w-full place-items-center bg-muted text-muted-foreground">
@@ -166,7 +166,7 @@ export function PortfolioGallery({ limit, showFilters = true }: { limit?: number
                   alt={`${selected.title} — ${categoryLabel(selected.category)}`}
                   width={1280}
                   height={896}
-                  className="aspect-[10/7] w-full object-cover"
+                  className={cn("aspect-[10/7] w-full object-cover", selected.is_demo && "grayscale contrast-105")}
                 />
               )}
               <div className="space-y-3 p-6 sm:p-8">
