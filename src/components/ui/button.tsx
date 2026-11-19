@@ -16,10 +16,10 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        metal: "bg-metal-gradient text-primary-foreground font-semibold shadow-metal hover:brightness-110 hover:-translate-y-0.5 transition-all duration-300",
+        metal: "magnetic metal-sheen bg-metal-gradient text-primary-foreground font-semibold shadow-metal hover:brightness-110 active:scale-[0.97] transition-[filter,translate,scale,box-shadow] duration-300 ease-out",
         metalOutline:
-          "border border-metal/40 bg-metal/5 text-metal-light font-semibold hover:bg-metal/10 hover:border-metal/70 transition-all duration-300",
-        glass: "glass text-foreground font-medium hover:border-metal/40 hover:text-metal-light transition-all duration-300",
+          "magnetic border border-metal/40 bg-metal/5 text-metal-light font-semibold hover:bg-metal/10 hover:border-metal/70 active:scale-[0.97] transition-[background-color,border-color,translate,scale] duration-300 ease-out",
+        glass: "magnetic glass text-foreground font-medium hover:border-metal/40 hover:text-metal-light active:scale-[0.97] transition-[border-color,color,translate,scale] duration-300 ease-out",
       },
       size: {
         default: "h-9 px-4 py-2",

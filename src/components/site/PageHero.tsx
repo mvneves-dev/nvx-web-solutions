@@ -6,7 +6,7 @@ export function PageHero({ eyebrow, title, description }: { eyebrow: string; tit
   return (
     <section className="relative overflow-hidden pb-16 pt-36 sm:pb-20 sm:pt-44">
       <div className="absolute inset-0 grid-lines" aria-hidden="true" />
-      <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 glow-orb" aria-hidden="true" />
+      <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 glow-orb animate-breathe" aria-hidden="true" />
       <MetalParticles density={0.00005} />
       <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
         <Reveal>

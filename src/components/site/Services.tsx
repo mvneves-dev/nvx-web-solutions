@@ -10,7 +10,8 @@ export function ServiceCard({ service, index = 0, preview = false }: { service: 
   return (
     <Reveal
       delay={(index % 5) * 70}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl glass card-interactive"
+      variant="scale"
+      className="spotlight group relative flex h-full flex-col overflow-hidden rounded-2xl glass card-interactive"
     >
       <div
         className="absolute -right-16 -top-16 size-40 rounded-full glow-orb opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -24,11 +25,11 @@ export function ServiceCard({ service, index = 0, preview = false }: { service: 
           height={400}
           loading="lazy"
           decoding="async"
-          className="aspect-[16/10] w-full object-cover"
+          className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
       )}
       <div className="flex flex-1 flex-col p-6">
-        <span className="grid size-12 place-items-center rounded-xl border border-metal/30 bg-metal/10 text-metal transition-colors duration-300 group-hover:bg-metal group-hover:text-primary-foreground">
+        <span className="grid size-12 place-items-center rounded-xl border border-metal/30 bg-metal/10 text-metal transition-colors duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-metal group-hover:text-primary-foreground">
           <Icon className="size-5" />
         </span>
         <h3 className="mt-5 text-base font-semibold leading-snug text-foreground">{service.title}</h3>

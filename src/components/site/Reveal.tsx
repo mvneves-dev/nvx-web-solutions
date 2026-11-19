@@ -13,6 +13,14 @@ interface RevealProps {
 export function Reveal({ children, className, delay = 0, variant = "up" }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
+  const [done, setDone] = useState(false);
+
+  // Once the entrance has played, hand transitions back to the hover effects (no delay).
+  useEffect(() => {
+    if (!visible) return;
+    const t = window.setTimeout(() => setDone(true), delay + 1300);
+    return () => window.clearTimeout(t);
+  }, [visible, delay]);
 
   useEffect(() => {
     const el = ref.current;
@@ -37,10 +45,11 @@ export function Reveal({ children, className, delay = 0, variant = "up" }: Revea
   return (
     <div
       ref={ref}
-      className={cn("reveal", variant !== "up" && `reveal-${variant}`, visible && "is-visible", className)}
+      className={cn("reveal", variant !== "up" && `reveal-${variant}`, visible && "is-visible", done && "reveal-done", className)}
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
     >
-      {children}
+      {/* The mask sits on an inner layer: a fully clipped element never reports entering the viewport. */}
+      {variant === "mask" ? <div className="reveal-mask-inner">{children}</div> : children}
     </div>
   );
 }

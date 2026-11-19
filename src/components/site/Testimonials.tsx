@@ -13,7 +13,7 @@ export function TestimonialsSection() {
         <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((t, i) => (
             <li key={t.id}>
-              <Reveal delay={i * 90} className="h-full rounded-2xl glass p-7">
+              <Reveal delay={i * 90} className="spotlight h-full rounded-2xl glass p-7 card-interactive">
                 <Quote className="size-6 text-metal" />
                 <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-foreground/90">{t.text}</p>
                 <p className="mt-6 text-sm font-semibold text-foreground">{t.name}</p>

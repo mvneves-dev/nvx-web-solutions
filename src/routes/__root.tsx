@@ -4,11 +4,12 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -16,6 +17,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
+import { MotionLayer } from "@/components/site/MotionLayer";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { supabase } from "@/integrations/supabase/client";
 import { getSiteContent } from "@/lib/content.functions";
 import type { SiteContent } from "@/lib/content";
@@ -159,6 +162,11 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Page transition plays on navigation only, never on the first load.
+  const firstPath = useRef(pathname);
+  const navigated = pathname !== firstPath.current;
+  if (navigated) firstPath.current = "";
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((event) => {
@@ -179,11 +187,15 @@ function RootComponent() {
       </a>
       <Header />
       <main id="conteudo">
-        <Outlet />
+        <div key={pathname} className={navigated ? "page-enter" : undefined}>
+          <Outlet />
+        </div>
       </main>
       <Footer />
       <FloatingWhatsApp />
       <Toaster position="top-center" />
+      <MotionLayer />
+      <SmoothScroll />
     </QueryClientProvider>
   );
 }

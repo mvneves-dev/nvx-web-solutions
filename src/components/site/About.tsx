@@ -10,7 +10,7 @@ export function AboutView({ about, headingLevel = "h2" }: { about: SiteSettings[
   return (
     <Section id="sobre">
       <div className="grid items-center gap-14 lg:grid-cols-2">
-        <Reveal>
+        <Reveal variant="mask">
           <p className="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-metal">
             <span className="h-px w-8 metal-line" aria-hidden="true" />
             {about.eyebrow}
@@ -30,8 +30,8 @@ export function AboutView({ about, headingLevel = "h2" }: { about: SiteSettings[
             const Icon = getIcon(p.icon);
             return (
               <li key={`${p.title}-${i}`}>
-                <Reveal delay={i * 120} className="group flex items-center gap-5 rounded-2xl glass p-6 card-interactive">
-                  <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-metal-gradient text-primary-foreground shadow-metal">
+                <Reveal delay={i * 120} className="spotlight tilt group flex items-center gap-5 rounded-2xl glass p-6 card-interactive">
+                  <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-metal-gradient text-primary-foreground shadow-metal transition-transform duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
                     <Icon className="size-6" />
                   </span>
                   <div className="min-w-0">

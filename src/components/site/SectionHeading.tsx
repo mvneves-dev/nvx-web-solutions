@@ -20,7 +20,7 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <Reveal
+    <div
       className={cn(
         "max-w-3xl",
         align === "center" ? "mx-auto text-center" : "text-left",
@@ -28,6 +28,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
+        <Reveal>
         <p
           className={cn(
             "mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-metal",
@@ -37,15 +38,20 @@ export function SectionHeading({
           {eyebrow}
           <span className="h-px w-8 metal-line" aria-hidden="true" />
         </p>
+        </Reveal>
       )}
-      <Heading className="text-balance text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
-        {title}
-      </Heading>
+      <Reveal variant="mask" delay={100}>
+        <Heading className="text-balance text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
+          {title}
+        </Heading>
+      </Reveal>
       {description && (
-        <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-          {description}
-        </p>
+        <Reveal delay={250}>
+          <p className="mt-5 text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {description}
+          </p>
+        </Reveal>
       )}
-    </Reveal>
+    </div>
   );
 }

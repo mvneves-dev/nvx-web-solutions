@@ -42,8 +42,8 @@ export function PlansSection() {
             <Reveal
               delay={i * 110}
               className={cn(
-                "relative flex h-full flex-col rounded-3xl glass p-7 card-interactive sm:p-8",
-                p.featured && "border-metal/40 shadow-metal",
+                "spotlight tilt relative flex h-full flex-col rounded-3xl glass p-7 card-interactive sm:p-8",
+                p.featured && "border-spin border-metal/40 shadow-metal",
               )}
             >
               {p.featured && <div className="absolute inset-x-8 top-0 h-px metal-line" aria-hidden="true" />}

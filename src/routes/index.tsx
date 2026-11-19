@@ -6,6 +6,7 @@ import { Differentials } from "@/components/site/Differentials";
 import { FAQSection } from "@/components/site/FAQ";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { Hero } from "@/components/site/Hero";
+import { Marquee } from "@/components/site/Marquee";
 import { PlansSection } from "@/components/site/Plans";
 import { PortfolioGallery } from "@/components/site/PortfolioGallery";
 import { ProcessSteps } from "@/components/site/Process";
@@ -43,6 +44,7 @@ function Index() {
   return (
     <>
       <Hero />
+      <Marquee />
       <AboutSection />
 
       <Section id="servicos" tone="soft">

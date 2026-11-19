@@ -16,8 +16,8 @@ export function Differentials() {
           const Icon = getIcon(it.icon);
           return (
             <li key={`${it.title}-${i}`}>
-              <Reveal delay={(i % 3) * 90} className="flex h-full gap-5 rounded-2xl glass p-6 card-interactive">
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-metal/30 bg-metal/10 text-metal">
+              <Reveal delay={(i % 3) * 90} className="spotlight group flex h-full gap-5 rounded-2xl glass p-6 card-interactive">
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-metal/30 bg-metal/10 text-metal transition-all duration-500 group-hover:-rotate-6 group-hover:bg-metal group-hover:text-primary-foreground">
                   <Icon className="size-5" />
                 </span>
                 <div className="min-w-0">
