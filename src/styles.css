@@ -799,6 +799,7 @@
 .preview-static .hero-content {
   transform: none;
   opacity: 1;
+  min-height: 0;
 }
 .preview-static .reveal,
 .preview-static .reveal-mask-inner,
