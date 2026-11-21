@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FAQSection } from "@/components/site/FAQ";
 import { FinalCTA } from "@/components/site/FinalCTA";
-import { PageHero } from "@/components/site/PageHero";
+import { PageIntroHero } from "@/components/site/PageIntroHero";
+import { useSiteContent } from "@/hooks/use-site-content";
 import { ProcessSteps } from "@/components/site/Process";
 import { Section } from "@/components/site/Section";
 import { pageHead } from "@/lib/seo";
@@ -18,12 +19,10 @@ export const Route = createFileRoute("/como-funciona")({
 });
 
 function ComoFuncionaPage() {
+  const { pages } = useSiteContent();
   return (
     <>
-      <PageHero
-        eyebrow="Como funciona"
-        title="Seu projeto começa com uma ideia. Nós ajudamos a transformá-la em realidade."
-      />
+      <PageIntroHero intro={pages.processHero} />
       <Section className="pt-4 sm:pt-6">
         <ProcessSteps />
       </Section>

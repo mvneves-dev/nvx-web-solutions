@@ -1,13 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin } from "lucide-react";
 import { useSiteContent, useWhatsApp } from "@/hooks/use-site-content";
-import { navItems } from "@/lib/site";
+import { useNavItems } from "@/hooks/use-nav";
 import { Logo } from "./Logo";
 import { SocialLinks } from "./SocialLinks";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function Footer() {
-  const { company, contact, footer, services } = useSiteContent();
+  const { company, contact, footer, services, pages, legal } = useSiteContent();
+  const navItems = useNavItems();
   const wa = useWhatsApp();
   return (
     <footer className="relative border-t border-border bg-ink-soft/70">
@@ -33,7 +34,7 @@ export function Footer() {
             ))}
             <li>
               <Link to="/orcamento" className="text-muted-foreground transition-colors hover:text-metal-light">
-                Solicitar orçamento
+                {pages.headerCta}
               </Link>
             </li>
           </ul>
@@ -94,10 +95,10 @@ export function Footer() {
           <p>{footer.copyright}</p>
           <div className="flex items-center gap-5">
             <Link to="/privacidade" className="transition-colors hover:text-metal-light">
-              Política de privacidade
+              {legal.privacyTitle}
             </Link>
             <Link to="/termos" className="transition-colors hover:text-metal-light">
-              Termos de uso
+              {legal.termsTitle}
             </Link>
           </div>
         </div>

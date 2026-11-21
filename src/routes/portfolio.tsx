@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FinalCTA } from "@/components/site/FinalCTA";
-import { PageHero } from "@/components/site/PageHero";
+import { PageIntroHero } from "@/components/site/PageIntroHero";
+import { useSiteContent } from "@/hooks/use-site-content";
 import { PortfolioGallery } from "@/components/site/PortfolioGallery";
 import { Section } from "@/components/site/Section";
 import { pageHead } from "@/lib/seo";
@@ -17,13 +18,10 @@ export const Route = createFileRoute("/portfolio")({
 });
 
 function PortfolioPage() {
+  const { pages } = useSiteContent();
   return (
     <>
-      <PageHero
-        eyebrow="Portfólio"
-        title={<>Ideias que viram <span className="text-metal-gradient">presença digital.</span></>}
-        description="Estamos construindo nosso portfólio. Os projetos abaixo são demonstrações conceituais, criadas para ilustrar o padrão do nosso trabalho — não representam clientes reais."
-      />
+      <PageIntroHero intro={pages.portfolioHero} />
       <Section className="pt-4 sm:pt-6">
         <PortfolioGallery />
       </Section>

@@ -2,11 +2,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FaqPanel, ServicesPanel, TestimonialsPanel } from "./ListPanels";
 import { PortfolioPanel } from "./PortfolioPanel";
 import { RequestsPanel } from "./RequestsPanel";
-import { AboutPanel, ContactPanel, HomePanel, QuotePanel, SeoPanel } from "./SettingsPanels";
+import { AboutPanel, ContactPanel, HomePanel, LegalPanel, PagesPanel, QuotePanel, SeoPanel } from "./SettingsPanels";
 
 const tabs = [
   { value: "requests", label: "Solicitações", panel: RequestsPanel },
   { value: "home", label: "Página inicial", panel: HomePanel },
+  { value: "pages", label: "Outras páginas", panel: PagesPanel },
   { value: "about", label: "Sobre", panel: AboutPanel },
   { value: "services", label: "Serviços", panel: ServicesPanel },
   { value: "portfolio", label: "Portfólio", panel: PortfolioPanel },
@@ -14,7 +15,8 @@ const tabs = [
   { value: "faq", label: "Perguntas", panel: FaqPanel },
   { value: "contact", label: "Contato", panel: ContactPanel },
   { value: "quote", label: "Orçamento", panel: QuotePanel },
-  { value: "seo", label: "SEO e marca", panel: SeoPanel },
+  { value: "seo", label: "SEO e rodapé", panel: SeoPanel },
+  { value: "legal", label: "Termos e privacidade", panel: LegalPanel },
 ] as const;
 
 /** Admin sections. Panels stay mounted so unsaved edits survive switching tabs. */

@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useSiteContent } from "@/hooks/use-site-content";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
-import { defaultSettings, type CmsLink, type Feature, type SettingsKey, type SiteSettings } from "@/lib/content";
+import { defaultSettings, type CmsLink, type Feature, type PageIntro, type Plan, type SettingsKey, type SiteSettings, type TextItem } from "@/lib/content";
 import { iconOptions } from "@/lib/icons";
 import { ACCEPTED_IMAGES, uploadSiteImage } from "@/lib/media";
 import { internalPages } from "@/lib/site";
@@ -101,7 +101,7 @@ export function TextField({
   );
 }
 
-export const HIGHLIGHT_HINT = "Coloque palavras entre *asteriscos* para destacá-las em dourado.";
+export const HIGHLIGHT_HINT = "Coloque palavras entre *asteriscos* para destacá-las em prateado.";
 
 export function ImageField({
   label,
@@ -330,6 +330,89 @@ export function FeatureListField({ label, items, onChange, max = 12 }: { label: 
       {items.length < max && (
         <Button type="button" variant="glass" size="sm" className="rounded-full" onClick={() => onChange([...items, { icon: "Sparkles", title: "", text: "" }])}>
           <Plus className="size-3.5" /> Adicionar item
+        </Button>
+      )}
+    </div>
+  );
+}
+
+export function TextItemListField({
+  label,
+  items,
+  onChange,
+  max = 20,
+  textHint,
+}: {
+  label: string;
+  items: TextItem[];
+  onChange: (v: TextItem[]) => void;
+  max?: number;
+  textHint?: string;
+}) {
+  const update = (i: number, patch: Partial<TextItem>) => onChange(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  return (
+    <div className="space-y-3">
+      <Label>{label}</Label>
+      {textHint && <p className="text-xs text-muted-foreground">{textHint}</p>}
+      <ul className="space-y-3">
+        {items.map((item, i) => (
+          <li key={i} className="space-y-3 rounded-2xl border border-border p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Item {i + 1}</span>
+              <RowControls index={i} total={items.length} onMove={(d) => onChange(moveItem(items, i, d))} onRemove={() => onChange(items.filter((_, j) => j !== i))} />
+            </div>
+            <Input value={item.title} maxLength={120} placeholder="Título" aria-label={`Título do item ${i + 1}`} onChange={(e) => update(i, { title: e.target.value })} />
+            <Textarea rows={4} value={item.text} maxLength={3000} placeholder="Texto" aria-label={`Texto do item ${i + 1}`} onChange={(e) => update(i, { text: e.target.value })} />
+          </li>
+        ))}
+      </ul>
+      {items.length < max && (
+        <Button type="button" variant="glass" size="sm" className="rounded-full" onClick={() => onChange([...items, { title: "", text: "" }])}>
+          <Plus className="size-3.5" /> Adicionar item
+        </Button>
+      )}
+    </div>
+  );
+}
+
+export function PageIntroFields({ label, value, onChange }: { label: string; value: PageIntro; onChange: (v: PageIntro) => void }) {
+  return (
+    <AdminCard title={label}>
+      <TextField label="Selo" value={value.eyebrow} maxLength={40} onChange={(v) => onChange({ ...value, eyebrow: v })} />
+      <TextField label="Título" value={value.title} maxLength={160} hint={HIGHLIGHT_HINT} onChange={(v) => onChange({ ...value, title: v })} />
+      <TextField label="Descrição (opcional)" value={value.description} multiline maxLength={400} onChange={(v) => onChange({ ...value, description: v })} />
+    </AdminCard>
+  );
+}
+
+export function PlanListField({ items, onChange, max = 6 }: { items: Plan[]; onChange: (v: Plan[]) => void; max?: number }) {
+  const update = (i: number, patch: Partial<Plan>) => onChange(items.map((x, j) => (j === i ? { ...x, ...patch } : x)));
+  return (
+    <div className="space-y-3">
+      <Label>Planos</Label>
+      <ul className="space-y-3">
+        {items.map((item, i) => (
+          <li key={i} className="space-y-3 rounded-2xl border border-border p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Plano {i + 1}</span>
+              <RowControls index={i} total={items.length} onMove={(d) => onChange(moveItem(items, i, d))} onRemove={() => onChange(items.filter((_, j) => j !== i))} />
+            </div>
+            <div className="grid gap-3 sm:grid-cols-[12rem_1fr]">
+              <IconSelect value={item.icon} onChange={(v) => update(i, { icon: v })} />
+              <Input value={item.name} maxLength={60} placeholder="Nome do plano" aria-label={`Nome do plano ${i + 1}`} onChange={(e) => update(i, { name: e.target.value })} />
+            </div>
+            <Input value={item.summary} maxLength={140} placeholder="Resumo" aria-label={`Resumo do plano ${i + 1}`} onChange={(e) => update(i, { summary: e.target.value })} />
+            <StringListField label="O que inclui" items={item.items} max={10} maxLength={90} addLabel="Adicionar item" onChange={(v) => update(i, { items: v })} />
+            <label className="flex items-center gap-2 text-sm text-foreground">
+              <input type="checkbox" className="size-4 accent-metal" checked={item.featured} onChange={(e) => update(i, { featured: e.target.checked })} />
+              Destacar este plano
+            </label>
+          </li>
+        ))}
+      </ul>
+      {items.length < max && (
+        <Button type="button" variant="glass" size="sm" className="rounded-full" onClick={() => onChange([...items, { icon: "Sparkles", name: "", summary: "", items: [], featured: false }])}>
+          <Plus className="size-3.5" /> Adicionar plano
         </Button>
       )}
     </div>

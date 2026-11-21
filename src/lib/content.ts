@@ -14,6 +14,26 @@ export interface Feature {
   text: string;
 }
 
+/** Page top: small label, title (with *highlight*) and optional description. */
+export interface PageIntro {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+export interface TextItem {
+  title: string;
+  text: string;
+}
+
+export interface Plan {
+  icon: string;
+  name: string;
+  summary: string;
+  items: string[];
+  featured: boolean;
+}
+
 export const DEFAULT_QUOTE_TEMPLATE = [
   "Olá! Gostaria de solicitar um orçamento com a NVX Web Solutions.",
   "",
@@ -146,6 +166,84 @@ export const defaultSettings = {
   footer: {
     description: defaultCompany.slogan,
     copyright: "© NVX Web Solutions. Todos os direitos reservados.",
+  },
+  pages: {
+    navHome: "Início",
+    navAbout: "Sobre nós",
+    navServices: "Serviços",
+    navPortfolio: "Portfólio",
+    navProcess: "Como funciona",
+    navContact: "Contato",
+    headerCta: "Solicitar orçamento",
+    serviceButton: "Solicitar orçamento",
+    servicesHero: {
+      eyebrow: "Serviços",
+      title: "Tudo o que sua empresa precisa para *crescer online.*",
+      description: "Escolha um serviço e peça seu orçamento — o formulário já vem com o serviço selecionado.",
+    } as PageIntro,
+    portfolioHero: {
+      eyebrow: "Portfólio",
+      title: "Ideias que viram *presença digital.*",
+      description:
+        "Estamos construindo nosso portfólio. Os projetos abaixo são demonstrações conceituais, criadas para ilustrar o padrão do nosso trabalho — não representam clientes reais.",
+    } as PageIntro,
+    processHero: {
+      eyebrow: "Como funciona",
+      title: "Seu projeto começa com uma ideia. Nós ajudamos a transformá-la em realidade.",
+      description: "",
+    } as PageIntro,
+    portfolioEyebrow: "Portfólio",
+    portfolioButton: "Ver portfólio completo",
+    portfolioDemoBadge: "Demonstração · Projeto conceitual",
+    portfolioRealBadge: "Projeto realizado",
+    processEyebrow: "Como funciona",
+    processTitle: "Seu projeto começa com uma ideia. Nós ajudamos a transformá-la em realidade.",
+    processSteps: [
+      { title: "Conversa", text: "O cliente entra em contato e apresenta suas necessidades." },
+      { title: "Planejamento", text: "Analisamos o projeto e apresentamos uma proposta personalizada." },
+      { title: "Desenvolvimento", text: "Criamos a solução digital conforme as características do negócio." },
+      { title: "Entrega", text: "Apresentamos o projeto finalizado e realizamos os ajustes previstos na proposta." },
+    ] as TextItem[],
+    plansEyebrow: "Planos e orçamentos",
+    plansTitle: "Soluções que cabem no *seu negócio.*",
+    plansDescription:
+      "Cada empresa possui necessidades e objetivos diferentes. Por isso, desenvolvemos propostas personalizadas com valores acessíveis e transparentes.",
+    plansNote: "Proposta personalizada",
+    plansButton: "Solicitar orçamento",
+    plans: [
+      { icon: "MonitorSmartphone", name: "Presença Digital", summary: "Sites e landing pages.", items: ["Sites profissionais", "Landing pages", "Google Meu Negócio"], featured: false },
+      { icon: "Palette", name: "Marca e Conteúdo", summary: "Identidade visual e redes sociais.", items: ["Identidade visual e logotipo", "Gestão de redes sociais", "Posts, artes e Instagram"], featured: true },
+      { icon: "Layers", name: "Soluções Completas", summary: "Combinação de serviços digitais.", items: ["Serviços combinados", "Consultoria de presença digital", "Manutenção e automação"], featured: false },
+    ] as Plan[],
+    testimonialsEyebrow: "Depoimentos",
+    testimonialsTitle: "O que dizem nossos clientes",
+    testimonialsEmptyTitle: "Em breve, relatos de clientes.",
+    testimonialsEmptyText:
+      "Estamos reunindo depoimentos autorizados de clientes. Assim que estiverem disponíveis, eles serão publicados aqui.",
+    faqEyebrow: "Dúvidas",
+    faqTitle: "Perguntas frequentes",
+  },
+  legal: {
+    eyebrow: "Informações legais",
+    privacyTitle: "Política de privacidade",
+    privacyIntro:
+      "Transparência sobre os dados enviados por meio deste site, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).",
+    privacySections: [
+      { title: "1. Dados coletados", text: "Ao preencher o formulário de contato, você nos informa:\n- Nome e, opcionalmente, nome da empresa;\n- Número de WhatsApp e e-mail;\n- Serviço desejado e descrição do projeto." },
+      { title: "2. Finalidade", text: "Os dados são utilizados exclusivamente para responder à sua solicitação, elaborar propostas e manter contato sobre o serviço de seu interesse. Não vendemos nem compartilhamos seus dados para fins de publicidade." },
+      { title: "3. WhatsApp", text: "Ao enviar o formulário ou clicar em botões de WhatsApp, você é direcionado ao aplicativo WhatsApp, operado pela Meta, que possui sua própria política de privacidade." },
+      { title: "4. Armazenamento e segurança", text: "As solicitações ficam armazenadas em ambiente protegido, com acesso restrito ao responsável pela {empresa}." },
+      { title: "5. Seus direitos", text: "Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail {email}." },
+    ] as TextItem[],
+    termsTitle: "Termos de uso",
+    termsIntro: "Condições gerais para utilização deste site.",
+    termsSections: [
+      { title: "1. Sobre o site", text: "Este site apresenta a {empresa} e seus serviços digitais. As informações têm caráter informativo e não constituem proposta comercial." },
+      { title: "2. Orçamentos e contratações", text: "Valores, prazos e condições de cada serviço são definidos em proposta personalizada, enviada após conversa com o cliente." },
+      { title: "3. Portfólio", text: "Os projetos identificados como “Demonstração” ou “Projeto conceitual” foram criados para ilustrar o tipo de trabalho realizado e não representam clientes reais." },
+      { title: "4. Propriedade intelectual", text: "A marca, os textos e os elementos visuais deste site pertencem à {empresa} e não podem ser reproduzidos sem autorização." },
+      { title: "5. Contato", text: "Dúvidas sobre estes termos podem ser enviadas para {email}." },
+    ] as TextItem[],
   },
 };
 

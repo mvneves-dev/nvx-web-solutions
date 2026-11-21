@@ -63,13 +63,6 @@ export function categoryLabel(value: string): string {
   return portfolioCategories.find((c) => c.value === value)?.label ?? value;
 }
 
-export const processSteps = [
-  { title: "Conversa", description: "O cliente entra em contato e apresenta suas necessidades." },
-  { title: "Planejamento", description: "Analisamos o projeto e apresentamos uma proposta personalizada." },
-  { title: "Desenvolvimento", description: "Criamos a solução digital conforme as características do negócio." },
-  { title: "Entrega", description: "Apresentamos o projeto finalizado e realizamos os ajustes previstos na proposta." },
-];
-
 export const defaultFaqs = [
   { q: "Quanto custa criar um site?", a: "O valor depende do tipo de site, da quantidade de páginas, das funcionalidades e do conteúdo necessário. Por isso, cada orçamento é feito de forma personalizada, após entendermos o seu projeto. Fale com a gente pelo WhatsApp para receber uma proposta." },
   { q: "Quanto tempo demora para desenvolver um projeto?", a: "O prazo varia conforme a complexidade do projeto e a disponibilidade de materiais, como textos e imagens. A estimativa de prazo é apresentada junto com a proposta, depois da conversa inicial." },

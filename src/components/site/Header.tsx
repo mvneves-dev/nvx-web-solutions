@@ -3,13 +3,16 @@ import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { navItems } from "@/lib/site";
+import { useNavItems } from "@/hooks/use-nav";
+import { useSiteContent } from "@/hooks/use-site-content";
 import { cn } from "@/lib/utils";
 import { useWhatsApp } from "@/hooks/use-site-content";
 import { Logo } from "./Logo";
 import { FileText } from "lucide-react";
 
 export function Header() {
+  const navItems = useNavItems();
+  const { pages } = useSiteContent();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -60,7 +63,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <Button asChild variant="metal" size="pill" className="hidden sm:inline-flex">
-            <Link to="/orcamento">Solicitar orçamento</Link>
+            <Link to="/orcamento">{pages.headerCta}</Link>
           </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>
@@ -98,7 +101,7 @@ export function Header() {
                 <Button asChild variant="metal" size="xl" className="w-full">
                   <Link to="/orcamento" onClick={() => setOpen(false)}>
                     <FileText className="size-4" />
-                    Solicitar orçamento
+                    {pages.headerCta}
                   </Link>
                 </Button>
                 <p className="text-center text-xs text-muted-foreground">WhatsApp {wa.display}</p>

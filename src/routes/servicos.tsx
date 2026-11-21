@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FinalCTA } from "@/components/site/FinalCTA";
-import { PageHero } from "@/components/site/PageHero";
+import { PageIntroHero } from "@/components/site/PageIntroHero";
+import { useSiteContent } from "@/hooks/use-site-content";
 import { PlansSection } from "@/components/site/Plans";
 import { Section } from "@/components/site/Section";
 import { ServicesGrid } from "@/components/site/Services";
@@ -18,13 +19,10 @@ export const Route = createFileRoute("/servicos")({
 });
 
 function ServicosPage() {
+  const { pages } = useSiteContent();
   return (
     <>
-      <PageHero
-        eyebrow="Serviços"
-        title={<>Tudo o que sua empresa precisa para <span className="text-metal-gradient">crescer online.</span></>}
-        description="Escolha um serviço e peça seu orçamento — o formulário já vem com o serviço selecionado."
-      />
+      <PageIntroHero intro={pages.servicesHero} />
       <Section className="pt-4 sm:pt-6">
         <ServicesGrid />
       </Section>

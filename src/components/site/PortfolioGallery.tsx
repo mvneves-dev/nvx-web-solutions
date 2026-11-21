@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useSiteContent } from "@/hooks/use-site-content";
 import { publicPortfolioQuery, type PortfolioProject } from "@/lib/portfolio";
 import { categoryLabel, portfolioCategories } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -12,6 +13,7 @@ import { Reveal } from "./Reveal";
 import { WhatsAppButton } from "./WhatsAppLink";
 
 function DemoBadge({ demo }: { demo: boolean }) {
+  const { pages } = useSiteContent();
   return (
     <span
       className={cn(
@@ -19,7 +21,7 @@ function DemoBadge({ demo }: { demo: boolean }) {
         demo ? "bg-ink/80 text-metal-light ring-1 ring-metal/40 backdrop-blur" : "bg-metal-gradient text-primary-foreground",
       )}
     >
-      {demo ? "Demonstração · Projeto conceitual" : "Projeto realizado"}
+      {demo ? pages.portfolioDemoBadge : pages.portfolioRealBadge}
     </span>
   );
 }

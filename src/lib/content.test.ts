@@ -46,3 +46,25 @@ describe("site content", () => {
     ]);
   });
 });
+
+describe("pages and legal content", () => {
+  it("uses saved plans and menu labels, keeping defaults for missing fields", () => {
+    const c = buildSiteContent({
+      settings: [{ key: "pages", value: { navHome: "Home", plans: [{ name: "Básico", items: ["Site"], featured: true }] } }],
+      services: null,
+      faqs: null,
+      testimonials: null,
+    });
+    expect(c.pages.navHome).toBe("Home");
+    expect(c.pages.navContact).toBe("Contato");
+    expect(c.pages.plans).toHaveLength(1);
+    expect(c.pages.plans[0]?.name).toBe("Básico");
+    expect(c.pages.plans[0]?.featured).toBe(true);
+    expect(c.pages.plans[0]?.icon).toBe("MonitorSmartphone");
+  });
+
+  it("falls back to the default legal sections when saved data is malformed", () => {
+    const c = buildSiteContent({ settings: [{ key: "legal", value: { termsSections: "oops" } }], services: null, faqs: null, testimonials: null });
+    expect(c.legal.termsSections).toEqual(defaultSettings.legal.termsSections);
+  });
+});

@@ -22,6 +22,13 @@
       "when": 1795027383667,
       "tag": "0002_restrict_site_settings_public_read",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795255915479,
+      "tag": "0003_add_pages_legal_settings",
+      "breakpoints": true
     }
   ]
 }

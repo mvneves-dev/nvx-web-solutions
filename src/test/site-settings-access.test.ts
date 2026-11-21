@@ -8,7 +8,7 @@ import path from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-const PUBLIC_SECTIONS = ["about", "branding", "company", "contact", "footer", "home", "quote", "seo"];
+const PUBLIC_SECTIONS = ["about", "branding", "company", "contact", "footer", "home", "legal", "pages", "quote", "seo"];
 const ADMIN_ID = "00000000-0000-0000-0000-00000000a001";
 const MEMBER_ID = "00000000-0000-0000-0000-00000000b002";
 

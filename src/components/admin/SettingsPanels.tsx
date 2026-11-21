@@ -10,10 +10,13 @@ import {
   FeatureListField,
   HIGHLIGHT_HINT,
   LinkField,
+  PageIntroFields,
+  PlanListField,
   PreviewFrame,
   SaveBar,
   StringListField,
   TextField,
+  TextItemListField,
   useSettingsEditor,
 } from "./fields";
 
@@ -59,7 +62,7 @@ export function HomePanel() {
   });
   return (
     <div className="space-y-6">
-      <AdminCard title="Primeira seção" description="Título, subtítulo e botões da página inicial. O logotipo oficial aparece centralizado acima do título.">
+      <AdminCard title="Primeira seção" description="Título, subtítulo e botões da página inicial. O nome NVX aparece ao lado, com o efeito animado.">
         <TextField label="Selo acima do título" value={d.badge} maxLength={90} onChange={(v) => home.set("badge", v)} />
         <TextField label="Título principal" value={d.title} maxLength={140} hint={HIGHLIGHT_HINT} onChange={(v) => home.set("title", v)} />
         <TextField label="Subtítulo" value={d.subtitle} multiline maxLength={400} onChange={(v) => home.set("subtitle", v)} />
@@ -312,3 +315,100 @@ export function SeoPanel() {
   );
 }
 
+
+export function PagesPanel() {
+  const pages = useSettingsEditor("pages");
+  const d = pages.draft;
+  const bar = combined([pages]);
+  return (
+    <div className="space-y-6">
+      <AdminCard title="Menu e botões" description="Nomes do menu no topo e no rodapé, e textos dos botões de orçamento.">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <TextField label="Menu — Início" value={d.navHome} maxLength={30} onChange={(v) => pages.set("navHome", v)} />
+          <TextField label="Menu — Sobre" value={d.navAbout} maxLength={30} onChange={(v) => pages.set("navAbout", v)} />
+          <TextField label="Menu — Serviços" value={d.navServices} maxLength={30} onChange={(v) => pages.set("navServices", v)} />
+          <TextField label="Menu — Portfólio" value={d.navPortfolio} maxLength={30} onChange={(v) => pages.set("navPortfolio", v)} />
+          <TextField label="Menu — Como funciona" value={d.navProcess} maxLength={30} onChange={(v) => pages.set("navProcess", v)} />
+          <TextField label="Menu — Contato" value={d.navContact} maxLength={30} onChange={(v) => pages.set("navContact", v)} />
+          <TextField label="Botão do topo" value={d.headerCta} maxLength={40} onChange={(v) => pages.set("headerCta", v)} />
+          <TextField label="Botão dos cartões de serviço" value={d.serviceButton} maxLength={40} onChange={(v) => pages.set("serviceButton", v)} />
+        </div>
+      </AdminCard>
+
+      <PageIntroFields label="Topo da página Serviços" value={d.servicesHero} onChange={(v) => pages.set("servicesHero", v)} />
+      <PageIntroFields label="Topo da página Portfólio" value={d.portfolioHero} onChange={(v) => pages.set("portfolioHero", v)} />
+      <PageIntroFields label="Topo da página Como funciona" value={d.processHero} onChange={(v) => pages.set("processHero", v)} />
+
+      <AdminCard title="Portfólio na página inicial">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField label="Selo" value={d.portfolioEyebrow} maxLength={40} onChange={(v) => pages.set("portfolioEyebrow", v)} />
+          <TextField label="Botão" value={d.portfolioButton} maxLength={40} onChange={(v) => pages.set("portfolioButton", v)} />
+          <TextField label="Etiqueta de projeto demonstrativo" value={d.portfolioDemoBadge} maxLength={50} onChange={(v) => pages.set("portfolioDemoBadge", v)} />
+          <TextField label="Etiqueta de projeto real" value={d.portfolioRealBadge} maxLength={50} onChange={(v) => pages.set("portfolioRealBadge", v)} />
+        </div>
+      </AdminCard>
+
+      <AdminCard title="Como funciona (etapas)" description="Aparece na página inicial e na página Como funciona.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField label="Selo" value={d.processEyebrow} maxLength={40} onChange={(v) => pages.set("processEyebrow", v)} />
+          <TextField label="Título" value={d.processTitle} maxLength={160} hint={HIGHLIGHT_HINT} onChange={(v) => pages.set("processTitle", v)} />
+        </div>
+        <TextItemListField label="Etapas" items={d.processSteps} max={8} onChange={(v) => pages.set("processSteps", v)} />
+      </AdminCard>
+
+      <AdminCard title="Planos" description="Aparece na página inicial e na página Serviços.">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField label="Selo" value={d.plansEyebrow} maxLength={40} onChange={(v) => pages.set("plansEyebrow", v)} />
+          <TextField label="Título" value={d.plansTitle} maxLength={160} hint={HIGHLIGHT_HINT} onChange={(v) => pages.set("plansTitle", v)} />
+        </div>
+        <TextField label="Descrição" value={d.plansDescription} multiline maxLength={400} onChange={(v) => pages.set("plansDescription", v)} />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField label="Aviso acima do botão" value={d.plansNote} maxLength={60} onChange={(v) => pages.set("plansNote", v)} />
+          <TextField label="Texto do botão" value={d.plansButton} maxLength={40} onChange={(v) => pages.set("plansButton", v)} />
+        </div>
+        <PlanListField items={d.plans} onChange={(v) => pages.set("plans", v)} />
+      </AdminCard>
+
+      <AdminCard title="Depoimentos e perguntas">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField label="Depoimentos — selo" value={d.testimonialsEyebrow} maxLength={40} onChange={(v) => pages.set("testimonialsEyebrow", v)} />
+          <TextField label="Depoimentos — título" value={d.testimonialsTitle} maxLength={140} hint={HIGHLIGHT_HINT} onChange={(v) => pages.set("testimonialsTitle", v)} />
+        </div>
+        <TextField label="Sem depoimentos — título" value={d.testimonialsEmptyTitle} maxLength={100} onChange={(v) => pages.set("testimonialsEmptyTitle", v)} />
+        <TextField label="Sem depoimentos — texto" value={d.testimonialsEmptyText} multiline maxLength={400} onChange={(v) => pages.set("testimonialsEmptyText", v)} />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField label="Perguntas — selo" value={d.faqEyebrow} maxLength={40} onChange={(v) => pages.set("faqEyebrow", v)} />
+          <TextField label="Perguntas — título" value={d.faqTitle} maxLength={140} hint={HIGHLIGHT_HINT} onChange={(v) => pages.set("faqTitle", v)} />
+        </div>
+      </AdminCard>
+
+      <SaveBar {...bar} />
+    </div>
+  );
+}
+
+const LEGAL_HINT = "Linhas começando com “- ” viram lista. Use {empresa} e {email} para inserir o nome e o e-mail cadastrados.";
+
+export function LegalPanel() {
+  const legal = useSettingsEditor("legal");
+  const d = legal.draft;
+  const bar = combined([legal], () => (!d.privacyTitle.trim() || !d.termsTitle.trim() ? "Informe o título das duas páginas." : null));
+  return (
+    <div className="space-y-6">
+      <AdminCard title="Geral">
+        <TextField label="Selo acima do título" value={d.eyebrow} maxLength={40} onChange={(v) => legal.set("eyebrow", v)} />
+      </AdminCard>
+      <AdminCard title="Política de privacidade">
+        <TextField label="Título" value={d.privacyTitle} maxLength={80} onChange={(v) => legal.set("privacyTitle", v)} />
+        <TextField label="Introdução" value={d.privacyIntro} multiline maxLength={400} onChange={(v) => legal.set("privacyIntro", v)} />
+        <TextItemListField label="Seções" items={d.privacySections} textHint={LEGAL_HINT} onChange={(v) => legal.set("privacySections", v)} />
+      </AdminCard>
+      <AdminCard title="Termos de uso">
+        <TextField label="Título" value={d.termsTitle} maxLength={80} onChange={(v) => legal.set("termsTitle", v)} />
+        <TextField label="Introdução" value={d.termsIntro} multiline maxLength={400} onChange={(v) => legal.set("termsIntro", v)} />
+        <TextItemListField label="Seções" items={d.termsSections} textHint={LEGAL_HINT} onChange={(v) => legal.set("termsSections", v)} />
+      </AdminCard>
+      <SaveBar {...bar} />
+    </div>
+  );
+}

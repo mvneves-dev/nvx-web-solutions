@@ -6,6 +6,7 @@ import { getIcon } from "@/lib/icons";
 import { Reveal } from "./Reveal";
 
 export function ServiceCard({ service, index = 0, preview = false }: { service: PublicService; index?: number; preview?: boolean }) {
+  const { pages } = useSiteContent();
   const Icon = getIcon(service.icon);
   return (
     <Reveal
@@ -37,7 +38,7 @@ export function ServiceCard({ service, index = 0, preview = false }: { service: 
         {preview ? (
           <span className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-metal/30 px-3 text-[0.8rem] font-semibold text-metal-light">
             <FileText className="size-4 shrink-0" />
-            Solicitar orçamento
+            {pages.serviceButton}
           </span>
         ) : (
           <Link
@@ -47,7 +48,7 @@ export function ServiceCard({ service, index = 0, preview = false }: { service: 
             className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-metal/30 px-3 text-[0.8rem] font-semibold text-metal-light transition-all duration-300 hover:border-metal hover:bg-metal hover:text-primary-foreground"
           >
             <FileText className="size-4 shrink-0" />
-            Solicitar orçamento
+            {pages.serviceButton}
           </Link>
         )}
       </div>

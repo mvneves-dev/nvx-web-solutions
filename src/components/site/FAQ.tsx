@@ -1,15 +1,16 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useSiteContent } from "@/hooks/use-site-content";
+import { Highlighted } from "./Highlighted";
 import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 import { SectionHeading } from "./SectionHeading";
 
 export function FAQSection() {
-  const { faqs } = useSiteContent();
+  const { faqs, pages } = useSiteContent();
   if (faqs.length === 0) return null;
   return (
     <Section id="faq">
-      <SectionHeading eyebrow="Dúvidas" title="Perguntas frequentes" />
+      <SectionHeading eyebrow={pages.faqEyebrow} title={<Highlighted text={pages.faqTitle} />} />
       <Reveal className="mx-auto mt-12 max-w-3xl">
         <Accordion type="single" collapsible className="space-y-3">
           {faqs.map((f) => (

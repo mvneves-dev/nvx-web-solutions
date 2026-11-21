@@ -40,7 +40,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const { home } = useSiteContent();
+  const { home, pages } = useSiteContent();
   return (
     <>
       <Hero />
@@ -62,7 +62,7 @@ function Index() {
 
       <Section id="portfolio">
         <SectionHeading
-          eyebrow="Portfólio"
+          eyebrow={pages.portfolioEyebrow}
           title={<Highlighted text={home.portfolioTitle} />}
           description={home.portfolioDescription}
         />
@@ -72,7 +72,7 @@ function Index() {
         <div className="mt-10 text-center">
           <Button asChild variant="metalOutline" size="xl">
             <Link to="/portfolio">
-              Ver portfólio completo
+              {pages.portfolioButton}
               <ArrowRight className="size-4" />
             </Link>
           </Button>
@@ -81,8 +81,8 @@ function Index() {
 
       <Section tone="soft">
         <SectionHeading
-          eyebrow="Como funciona"
-          title="Seu projeto começa com uma ideia. Nós ajudamos a transformá-la em realidade."
+          eyebrow={pages.processEyebrow}
+          title={<Highlighted text={pages.processTitle} />}
         />
         <div className="mt-14">
           <ProcessSteps />
