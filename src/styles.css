@@ -745,8 +745,10 @@
   animation-direction: reverse;
   animation-duration: 46s;
 }
-.marquee:hover .marquee-row {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .marquee:hover .marquee-row {
+    animation-play-state: paused;
+  }
 }
 
 /* Scroll progress + cursor ring (see MotionLayer) */
@@ -829,19 +831,19 @@
   .word,
   .hero-fade,
   .page-enter,
-  .spin-slow,
-  .spin-mid,
-  .spin-fast-reverse,
-  .marquee-row,
-  .logo-sheen,
   .scroll-cue::after,
   .animate-shimmer,
-  .animate-float-soft,
   .animate-pulse-ring,
   .animate-drift,
-  .animate-breathe,
   .border-spin::before {
     animation: none;
+  }
+  /* The hero name (float, sheen, rings) and the marquee band stay on, just slower: the owner wants them on every phone. */
+  .marquee-row {
+    animation-duration: 70s;
+  }
+  .marquee-row[data-reverse] {
+    animation-duration: 84s;
   }
   .hero-content {
     transform: none;

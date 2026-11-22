@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-/** Subtle drifting silver particles on a canvas. Pauses off-screen and respects reduced motion. */
+/** Subtle drifting silver particles on a canvas. Pauses off-screen; drifts gently on every device, including reduced-motion phones (owner request). */
 export function MetalParticles({ className, density = 0.00009 }: { className?: string; density?: number }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -10,7 +10,6 @@ export function MetalParticles({ className, density = 0.00009 }: { className?: s
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let width = 0;
     let height = 0;
@@ -41,17 +40,15 @@ export function MetalParticles({ className, density = 0.00009 }: { className?: s
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
       for (const p of particles) {
-        if (!reduced) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.t += 0.02;
-          if (p.y < -10) {
-            p.y = height + 10;
-            p.x = Math.random() * width;
-          }
-          if (p.x < -10) p.x = width + 10;
-          if (p.x > width + 10) p.x = -10;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.t += 0.02;
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
         }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
         const alpha = p.a * (0.6 + 0.4 * Math.sin(p.t));
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
         g.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
@@ -62,7 +59,7 @@ export function MetalParticles({ className, density = 0.00009 }: { className?: s
         ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
         ctx.fill();
       }
-      if (running && !reduced) raf = requestAnimationFrame(draw);
+      if (running) raf = requestAnimationFrame(draw);
     };
 
     resize();
@@ -72,7 +69,7 @@ export function MetalParticles({ className, density = 0.00009 }: { className?: s
       const visible = entry?.isIntersecting ?? false;
       if (visible && !running) {
         running = true;
-        if (!reduced) raf = requestAnimationFrame(draw);
+        raf = requestAnimationFrame(draw);
       } else if (!visible) {
         running = false;
         cancelAnimationFrame(raf);

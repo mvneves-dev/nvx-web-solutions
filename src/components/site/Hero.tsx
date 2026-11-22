@@ -69,9 +69,10 @@ function useHeroMotion() {
 
 /** Orbit rings + rising particles around the floating NVX name (name only — the bag lives in the header). */
 function HeroStage() {
+  // Mounted after hydration so the SMIL orbit dot never mismatches the server render.
   const [motionOk, setMotionOk] = useState(false);
   useEffect(() => {
-    setMotionOk(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setMotionOk(true);
   }, []);
   const orbit = "M 20 200 A 180 58 0 1 0 380 200 A 180 58 0 1 0 20 200";
 
