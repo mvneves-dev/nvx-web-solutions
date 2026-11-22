@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Editable site content lives in the database (`site_settings` JSON per section, plus `services`, `faqs`, `testimonials`); defaults live in `src/lib/content.ts` / `src/lib/site.ts` and are merged shape-safely, so the site never breaks on missing or malformed saved data.
+- Editable site content lives in the database (`site_settings` JSON per section, plus `services`, `faqs`, `testimonials`); defaults live in `src/lib/content.ts` / `src/lib/site.ts` and are merged shape-safely, so the site never breaks on missing or malformed saved data. Every visible text belongs to some section (incl. `pages` for menu/plans/steps/page tops and `legal`); a new section needs its key in both the `site_settings` key CHECK and the public-read policy.
 - The root route loader (`getSiteContent` server fn, publishable key) loads all public content once; components read it with `useSiteContent()` and admin saves call `router.invalidate()` — SSR-friendly and one fetch per page.
 - WhatsApp links/messages only via `src/lib/whatsapp.ts` + `useWhatsApp()` (configured number with fallback to NVX's) — keeps every button consistent.
 - Every quote CTA goes to `/orcamento` (`?servico=` / `?pacote=` prefill); the form opens WhatsApp synchronously in the click and saves a copy to `contact_submissions` in the background — avoids popup blocking and never claims "sent".

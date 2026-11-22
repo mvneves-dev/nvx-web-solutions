@@ -8,6 +8,9 @@
 - [x] Nova imagem original na primeira seção (sem mockups de site)
 - [x] Testes de regras (mensagem, número) + verificação no navegador
 
+- [x] Todos os textos do site editáveis no painel (menu, planos, etapas, topos de página, termos e privacidade)
+- [x] Publicar o site
+
 ## Identidade visual
 - [x] Logo oficial (SVG) no topo, primeira seção e rodapé; ícone da aba só com a sacola
 - [x] Paleta preto, grafite e prata; dourado removido; somente modo escuro
