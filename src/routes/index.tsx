@@ -21,7 +21,7 @@ import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: ({ matches }) => {
-    // SEO title/description are edited in the admin panel and loaded by the root route.
+    // SEO defaults and saved settings are loaded by the root route.
     const seo = (matches[0]?.loaderData as SiteContent | undefined)?.seo;
     const head = pageHead({
       title: seo?.title || "NVX Web Solutions | Criação de Sites e Soluções Digitais",

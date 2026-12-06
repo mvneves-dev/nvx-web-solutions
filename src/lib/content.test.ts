@@ -19,7 +19,7 @@ describe("site content", () => {
     expect(merged.highlights).toEqual(defaultSettings.home.highlights);
   });
 
-  it("falls back to the original services and FAQ when the database is unreachable", () => {
+  it("falls back to the original services and FAQ when saved JSON is absent", () => {
     const c = buildSiteContent({ settings: null, services: null, faqs: null, testimonials: null });
     expect(c.services).toHaveLength(10);
     expect(c.faqs).toHaveLength(8);

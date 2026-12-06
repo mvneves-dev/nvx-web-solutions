@@ -2,7 +2,7 @@ import { useLoaderData } from "@tanstack/react-router";
 import type { SiteContent } from "@/lib/content";
 import { formatWhatsappDisplay, normalizeWhatsappNumber, whatsappUrl } from "@/lib/whatsapp";
 
-/** Site content loaded once by the root route (database values over defaults). */
+/** Site content loaded once by the root route from bundled JSON over defaults. */
 export function useSiteContent(): SiteContent {
   return useLoaderData({ from: "__root__" });
 }

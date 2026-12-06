@@ -1,5 +1,5 @@
-// Default company content. The admin panel (site_settings / services / faqs tables) overrides it;
-// these values are the fallback when nothing was saved yet or the database is unreachable.
+// Default company content. Local site-settings JSON overrides these defaults when present.
+
 
 export const company = {
   name: "NVX Web Solutions",

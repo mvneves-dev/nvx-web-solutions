@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useSiteContent, useWhatsApp } from "@/hooks/use-site-content";
-import { supabase } from "@/integrations/supabase/client";
 import { buildQuoteMessage, formatPhone, quoteSchema, type QuoteValues } from "@/lib/quote";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
@@ -51,19 +50,6 @@ export function QuoteForm({ initialService, initialDescription }: { initialServi
     const values = parsed.data;
     const message = buildQuoteMessage(quote.template, values);
     const url = wa.url(message);
-
-    // Keep a copy of the request for the admin panel (does not block opening WhatsApp).
-    void supabase.from("contact_submissions").insert({
-      name: values.name,
-      company: values.company || null,
-      whatsapp: values.whatsapp,
-      email: values.email,
-      service: values.service,
-      message: values.description,
-      budget: values.budget || null,
-    }).then(({ error }) => {
-      if (error) console.warn("Quote copy not saved", error.message);
-    });
 
     // Opened synchronously inside the click so phones and browsers don't block it.
     const win = window.open(url, "_blank");

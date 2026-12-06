@@ -4,7 +4,7 @@ import { Button, type ButtonProps } from "@/components/ui/button";
 import { resolveLink, type CmsLink } from "@/lib/content";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
-/** A button whose label and destination come from the admin panel. */
+/** A button whose label and destination come from local site settings. */
 export function CmsButton({
   link,
   whatsappNumber,

@@ -10,7 +10,7 @@ const labelKey = {
   "/contato": "navContact",
 } as const;
 
-/** Main menu with labels edited in the admin panel (falls back to the defaults when empty). */
+/** Main menu with labels from the local site settings (falls back to defaults when empty). */
 export function useNavItems() {
   const { pages } = useSiteContent();
   return navItems.map((item) => ({ ...item, label: pages[labelKey[item.to]].trim() || item.label }));

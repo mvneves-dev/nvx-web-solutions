@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 
-// Database tests run in the node environment, where there is no window.
+// Browser APIs are stubbed for tests running in a DOM environment.
 if (typeof window !== "undefined") {
 Object.defineProperty(window, "scrollTo", {
   writable: true,

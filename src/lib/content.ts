@@ -232,7 +232,7 @@ export const defaultSettings = {
       { title: "1. Dados coletados", text: "Ao preencher o formulário de contato, você nos informa:\n- Nome e, opcionalmente, nome da empresa;\n- Número de WhatsApp e e-mail;\n- Serviço desejado e descrição do projeto." },
       { title: "2. Finalidade", text: "Os dados são utilizados exclusivamente para responder à sua solicitação, elaborar propostas e manter contato sobre o serviço de seu interesse. Não vendemos nem compartilhamos seus dados para fins de publicidade." },
       { title: "3. WhatsApp", text: "Ao enviar o formulário ou clicar em botões de WhatsApp, você é direcionado ao aplicativo WhatsApp, operado pela Meta, que possui sua própria política de privacidade." },
-      { title: "4. Armazenamento e segurança", text: "As solicitações ficam armazenadas em ambiente protegido, com acesso restrito ao responsável pela {empresa}." },
+      { title: "4. Armazenamento e segurança", text: "O site não armazena as informações do formulário. Ao continuar, você é direcionado ao WhatsApp para enviar sua mensagem; os dados passam a ser tratados conforme a política do WhatsApp e as configurações da sua conta." },
       { title: "5. Seus direitos", text: "Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail {email}." },
     ] as TextItem[],
     termsTitle: "Termos de uso",

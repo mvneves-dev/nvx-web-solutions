@@ -1,0 +1,72 @@
+[
+  {
+    "id": "12c3f085-95a6-447c-a712-1279713db741",
+    "title": "Criação de sites profissionais",
+    "description": "Sites modernos, personalizados, responsivos e desenvolvidos para apresentar empresas e conquistar novos clientes.",
+    "icon": "MonitorSmartphone",
+    "image_url": null
+  },
+  {
+    "id": "80b43e7e-f62d-44ec-96e0-4e2d18e1d4ec",
+    "title": "Landing pages",
+    "description": "Páginas estratégicas para divulgação de produtos, serviços, campanhas e captação de contatos.",
+    "icon": "LayoutTemplate",
+    "image_url": null
+  },
+  {
+    "id": "73e077ca-e2e3-496d-9f36-d5e53dde2b85",
+    "title": "Gestão de redes sociais",
+    "description": "Planejamento, organização e gerenciamento da presença digital das empresas nas redes sociais.",
+    "icon": "Share2",
+    "image_url": null
+  },
+  {
+    "id": "9f355d6c-b645-4741-a5ab-1674f60a281e",
+    "title": "Criação de posts e artes",
+    "description": "Desenvolvimento de artes profissionais, conteúdos visuais e materiais para fortalecer a comunicação da marca.",
+    "icon": "PenTool",
+    "image_url": null
+  },
+  {
+    "id": "ccfc3d75-1614-4a3c-8f9b-deaf9844d336",
+    "title": "Otimização de Instagram",
+    "description": "Organização de perfil, biografia, identidade visual, destaques e apresentação profissional.",
+    "icon": "AtSign",
+    "image_url": null
+  },
+  {
+    "id": "c80c787c-08e3-4ec8-9708-38c9bc3e83a9",
+    "title": "Identidade visual e logotipos",
+    "description": "Criação de identidades visuais para empresas que desejam construir uma marca forte e reconhecível.",
+    "icon": "Palette",
+    "image_url": null
+  },
+  {
+    "id": "74ca75cf-123c-4bdf-bba4-4bfef3aa3862",
+    "title": "Google Meu Negócio",
+    "description": "Configuração, organização e otimização do Perfil da Empresa no Google para facilitar que clientes encontrem o negócio.",
+    "icon": "MapPin",
+    "image_url": null
+  },
+  {
+    "id": "60908665-fd50-46ae-b7b4-0dc53231edf5",
+    "title": "Manutenção de sites",
+    "description": "Atualizações, melhorias, correções e suporte para manter os sites funcionando corretamente.",
+    "icon": "Wrench",
+    "image_url": null
+  },
+  {
+    "id": "d639ab9b-9965-47a8-b894-c97322540639",
+    "title": "Consultoria de presença digital",
+    "description": "Orientação estratégica para empresas que desejam melhorar sua apresentação e posicionamento na internet.",
+    "icon": "Compass",
+    "image_url": null
+  },
+  {
+    "id": "4531c4dc-78ca-49b1-bc4a-f0ea1503bdda",
+    "title": "Automação de WhatsApp",
+    "description": "Implementação de soluções de automação para facilitar o atendimento, organizar contatos e agilizar a comunicação com clientes.",
+    "icon": "Bot",
+    "image_url": null
+  }
+]

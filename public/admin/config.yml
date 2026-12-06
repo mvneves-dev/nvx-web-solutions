@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: mvneves-dev/nvx-web-solutions
+  branch: main
+
+media_folder: public/images
+public_folder: /nvx-web-solutions/images
+
+collections:
+  - name: site-settings
+    label: Configurações do site
+    files:
+      - name: contact-settings
+        label: Contato
+        file: src/content/site-settings.json
+        format: json
+        fields:
+          - name: settings
+            label: Configurações públicas
+            widget: list
+            root: true
+            fields:
+              - name: key
+                label: Seção
+                widget: select
+                options:
+                  - { label: Contato, value: contact }
+              - name: value
+                label: Valores
+                widget: object
+                fields:
+                  - { name: email, label: E-mail, widget: string }
+                  - { name: tiktok, label: TikTok, widget: string, required: false }
+                  - { name: youtube, label: YouTube, widget: string, required: false }
+                  - { name: facebook, label: Facebook, widget: string, required: false }
+                  - { name: linkedin, label: LinkedIn, widget: string, required: false }
+                  - { name: instagram, label: Instagram, widget: string, required: false }
+                  - { name: pageTitle, label: Título da página de contato, widget: string }
+                  - { name: directMessage, label: Mensagem direta, widget: text }
+                  - { name: whatsappNumber, label: Número do WhatsApp, widget: string }
+                  - { name: pageDescription, label: Descrição da página de contato, widget: text }
+
+  - name: services
+    label: Serviços
+    files:
+      - name: services-data
+        label: Lista de serviços
+        file: src/content/services.json
+        format: json
+        fields:
+          - name: services
+            label: Serviços
+            widget: list
+            root: true
+            fields:
+              - { name: id, label: ID, widget: uuid }
+              - { name: title, label: Título, widget: string }
+              - { name: description, label: Descrição, widget: text }
+              - { name: icon, label: Ícone, widget: string }
+              - { name: image_url, label: Imagem, widget: image, required: false }
+
+  - name: faqs
+    label: Perguntas frequentes
+    files:
+      - name: faqs-data
+        label: Lista de perguntas
+        file: src/content/faqs.json
+        format: json
+        fields:
+          - name: faqs
+            label: Perguntas frequentes
+            widget: list
+            root: true
+            fields:
+              - { name: id, label: ID, widget: uuid }
+              - { name: question, label: Pergunta, widget: string }
+              - { name: answer, label: Resposta, widget: text }
+
+  - name: testimonials
+    label: Depoimentos
+    files:
+      - name: testimonials-data
+        label: Lista de depoimentos
+        file: src/content/testimonials.json
+        format: json
+        fields:
+          - name: testimonials
+            label: Depoimentos
+            widget: list
+            root: true
+            fields:
+              - { name: id, label: ID, widget: uuid }
+              - { name: name, label: Nome, widget: string }
+              - { name: company, label: Empresa, widget: string, required: false }
+              - { name: text, label: Depoimento, widget: text }
+
+  - name: portfolio
+    label: Portfólio
+    files:
+      - name: portfolio-data
+        label: Projetos publicados
+        file: src/content/portfolio.json
+        format: json
+        fields:
+          - name: projects
+            label: Projetos
+            widget: list
+            root: true
+            fields:
+              - { name: id, label: ID, widget: uuid }
+              - { name: title, label: Título, widget: string }
+              - { name: category, label: Categoria, widget: string }
+              - { name: description, label: Descrição, widget: text }
+              - { name: image_url, label: Imagem, widget: image, required: false }
+              - {
+                  name: image_path,
+                  label: Caminho legado da imagem,
+                  widget: hidden,
+                  required: false,
+                }
+              - { name: is_demo, label: Projeto demonstrativo, widget: boolean }
+              - { name: published, label: Publicado, widget: boolean }
+              - { name: sort_order, label: Ordem, widget: number }
+              - { name: created_at, label: Criado em, widget: hidden }
+              - { name: updated_at, label: Atualizado em, widget: hidden }
+              - { name: project_url, label: URL do projeto, widget: string, required: false }
